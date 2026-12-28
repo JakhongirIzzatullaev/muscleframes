@@ -1,0 +1,27 @@
+{
+  "name": "muscleframes",
+  "version": "0.1.0",
+  "description": "Typed exercise data and media URLs for the MuscleFrames free animation set.",
+  "keywords": ["fitness", "exercise", "workout", "animation", "react-native"],
+  "license": "MIT AND CC-BY-4.0",
+  "author": "Jakhongir Izzatullaev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JakhongirIzzatullaev/muscleframes.git",
+    "directory": "packages/muscleframes"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist", "LICENSE", "LICENSE-DATA"],
+  "scripts": {
+    "generate": "node generate.mjs",
+    "build": "npm run generate && tsc",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  }
+}

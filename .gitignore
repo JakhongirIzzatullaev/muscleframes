@@ -1,0 +1,26 @@
+node_modules/
+dist/
+*.tgz
+*.tsbuildinfo
+.DS_Store
+.claude/
+
+# Generated from data/exercises.json
+packages/muscleframes/src/generated.ts
+packages/muscleframes/LICENSE
+packages/muscleframes/LICENSE-DATA
+
+# Secrets
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+
+# Source scenes and raw renders never belong in this repository
+*.blend
+*.blend[0-9]*
+*.fbx
+*.exr
+/renders/
+/source/

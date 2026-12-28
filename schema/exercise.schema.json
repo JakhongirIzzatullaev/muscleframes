@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MuscleFrames exercise",
+  "description": "One entry of the exercises array in data/exercises.json. Muscle ids are checked against muscle_ids by scripts/validate.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "batch", "equipment", "primary", "secondary", "camera", "motion", "sides", "aliases", "instructions", "tips", "status", "reviewed"],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1, "pattern": "^\\S(.*\\S)?$" }
+  },
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "$ref": "#/definitions/text" },
+    "batch": { "type": "integer", "minimum": 1 },
+    "equipment": {
+      "description": "Empty means bodyweight only.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["dumbbells", "barbell", "bench", "pull_up_bar"] }
+    },
+    "primary": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "secondary": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "camera": { "enum": ["front", "side", "three_quarter_front", "three_quarter_back"] },
+    "motion": { "enum": ["reps", "hold"] },
+    "sides": { "enum": ["both", "alternating", "left", "right"] },
+    "aliases": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
+    "instructions": { "type": "array", "minItems": 3, "maxItems": 5, "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
+    "tips": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
+    "status": { "description": "ready means all three media files are published.", "enum": ["planned", "ready"] },
+    "reviewed": { "description": "true once a person has checked the texts against the finished animation.", "type": "boolean" }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "muscles": {
+    "neck": "Neck",
+    "traps": "Traps",
+    "rhomboids": "Rhomboids",
+    "rotator": "Rotator cuff",
+    "delts_front": "Front delts",
+    "delts_side": "Side delts",
+    "delts_rear": "Rear delts",
+    "chest": "Chest",
+    "serratus": "Serratus",
+    "lats": "Lats",
+    "erectors": "Spinal erectors",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Forearms",
+    "abs": "Abs",
+    "obliques": "Obliques",
+    "glutes": "Glutes",
+    "glute_med": "Glute medius",
+    "quads": "Quads",
+    "hamstrings": "Hamstrings",
+    "adductors": "Adductors",
+    "calves": "Calves",
+    "shins": "Shins"
+  },
+  "equipment": {
+    "none": "Bodyweight",
+    "dumbbells": "Dumbbells",
+    "barbell": "Barbell",
+    "bench": "Bench",
+    "pull_up_bar": "Pull-up bar"
+  }
+}
