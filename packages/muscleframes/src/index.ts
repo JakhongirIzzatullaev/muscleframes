@@ -34,6 +34,7 @@ export function filterExercises(filter: ExerciseFilter = {}): Exercise[] {
 
 /**
  * URL of a media file. Pass mediaBase to load the files from your own hosting.
+ * The jsDelivr default is meant for tests and demos, not for production.
  * Returns null for unknown ids and for animations that are not ready yet.
  */
 export function mediaUrl(

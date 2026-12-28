@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { getExercise } from 'muscleframes'
 import { computed, ref, watch } from 'vue'
+import { isCustomBase, quickStartUrl } from './config'
 import ExerciseMedia from './ExerciseMedia.vue'
 import { equipmentText, muscleLabel } from './labels'
 import { snippetsFor } from './snippets'
@@ -58,6 +59,10 @@ watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFram
     <section class="code">
       <h2>Use it in your app</h2>
       <p v-if="exercise.status === 'planned'" class="note">This animation is not published yet. The code will work once it is ready.</p>
+      <p v-if="!isCustomBase" class="note">
+        This code loads the clip from jsDelivr, which is fine for a test or a demo. For production,
+        <a :href="quickStartUrl">download the files</a> and put them in your app or on your own hosting.
+      </p>
       <div class="code-bar">
         <div class="tabs" role="group" aria-label="Platform">
           <button

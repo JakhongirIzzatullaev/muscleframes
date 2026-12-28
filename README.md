@@ -21,15 +21,103 @@ The exercise data is complete and usable now. Animations are added in batches; a
 
 ## Quick start
 
-Media is served by jsDelivr from tagged releases of this repository:
+For production, download the clips and ship them with your app or serve them from your own hosting. Your app then works offline or depends only on servers you control.
+
+### 1. Download the clips
+
+Get the source archive from the [releases page](https://github.com/JakhongirIzzatullaev/muscleframes/releases) and copy the files you need from `media/<id>/`. Exercises marked Ready in the [table below](#exercises) have files.
+
+The examples use `bodyweight-squat`. Keep the [credit line](#license) somewhere in your app.
+
+### 2. Add them to your app
+
+#### React Native
+
+Put the files in `assets/exercises/` and show the animated WebP with [expo-image](https://docs.expo.dev/versions/latest/sdk/image/):
+
+```tsx
+import { Image } from 'expo-image'
+
+export function ExerciseAnimation() {
+  return (
+    <Image
+      source={require('./assets/exercises/bodyweight-squat.webp')}
+      placeholder={require('./assets/exercises/bodyweight-squat-poster.webp')}
+      accessibilityLabel="Bodyweight Squat"
+      style={{ width: '100%', aspectRatio: 1 }}
+    />
+  )
+}
+```
+
+React Native needs a fixed path in every `require`, so for many exercises keep a map from exercise ID to file.
+
+#### Flutter
+
+Put the files in `assets/exercises/` and list the folder in `pubspec.yaml`:
+
+```yaml
+flutter:
+  assets:
+    - assets/exercises/
+```
+
+`Image.asset` plays animated WebP without extra packages:
+
+```dart
+Image.asset(
+  'assets/exercises/bodyweight-squat.webp',
+  semanticLabel: 'Bodyweight Squat',
+)
+```
+
+#### Web
+
+Put the files in the public folder of your site:
+
+```html
+<video
+  src="/exercises/bodyweight-squat.mp4"
+  poster="/exercises/bodyweight-squat-poster.webp"
+  width="720" height="720"
+  autoplay loop muted playsinline
+  aria-label="Bodyweight Squat"
+></video>
+```
+
+### Or load them from your own hosting
+
+This keeps the app download small.
+
+1. Upload the `media/` folder of a release. Keep the layout `<id>/<id>.mp4`, `<id>/<id>.webp`, `<id>/<id>-poster.webp`.
+2. Serve `.mp4` as `video/mp4` and `.webp` as `image/webp`. For video, make sure the server supports range requests; Safari needs them.
+3. Build the URLs yourself or pass the folder address to `mediaUrl` from the [npm package](#exercise-data) as `mediaBase`:
+
+```ts
+import { mediaUrl } from 'muscleframes'
+
+const mediaBase = 'https://cdn.example.com/muscleframes'
+mediaUrl('bodyweight-squat', 'webp', { mediaBase })
+// https://cdn.example.com/muscleframes/bodyweight-squat/bodyweight-squat.webp
+```
+
+Use files from the same release as your package version.
+
+### Try it without downloading
+
+For a quick test or a demo you can load a clip from jsDelivr. **Do not use these URLs in production:** jsDelivr is a free public service, not a video host for your app, and we do not control it.
 
 ```
-https://cdn.jsdelivr.net/gh/JakhongirIzzatullaev/muscleframes@v0.1.0/media/<id>/<id>.mp4
+https://cdn.jsdelivr.net/gh/JakhongirIzzatullaev/muscleframes@v0.1.0/media/bodyweight-squat/bodyweight-squat.webp
 ```
 
-The URLs work once the release is tagged and the exercise is marked Ready in the [table below](#exercises).
+`mediaUrl` returns jsDelivr URLs when you do not pass `mediaBase`. They work once the release is tagged and the exercise is Ready.
 
-For JavaScript and TypeScript there is a small typed package with no dependencies. It is not on npm yet; the command below will work after the first release.
+## Exercise data
+
+`data/exercises.json` holds the muscles, equipment and texts. You can bundle the file with any app; in Flutter, add it to your assets and read it with `jsonDecode`.
+
+For JavaScript and TypeScript there is a small typed package with no dependencies. It contains the data, not the clips. It is not on npm yet; the command below will work after the first release.
 
 ```sh
 npm install muscleframes
@@ -41,75 +129,9 @@ import { filterExercises, getExercise, mediaUrl } from 'muscleframes'
 const squat = getExercise('bodyweight-squat')
 const chestWithDumbbells = filterExercises({ muscle: 'chest', equipment: 'dumbbells' })
 const bodyweight = filterExercises({ equipment: 'none' })
-const url = mediaUrl('bodyweight-squat', 'mp4') // null until the animation is ready
-```
-
-### React Native
-
-Animated WebP with [expo-image](https://docs.expo.dev/versions/latest/sdk/image/):
-
-```tsx
-import { Image } from 'expo-image'
-import { getExercise, mediaUrl } from 'muscleframes'
-
-export function ExerciseAnimation() {
-  const exercise = getExercise('bodyweight-squat')
-  return (
-    <Image
-      source={mediaUrl(exercise.id, 'webp')}
-      placeholder={mediaUrl(exercise.id, 'poster')}
-      accessibilityLabel={exercise.name}
-      style={{ width: '100%', aspectRatio: 1 }}
-    />
-  )
-}
-```
-
-### Flutter
-
-`Image.network` plays animated WebP without extra packages:
-
-```dart
-Image.network(
-  'https://cdn.jsdelivr.net/gh/JakhongirIzzatullaev/muscleframes@v0.1.0/media/bodyweight-squat/bodyweight-squat.webp',
-  semanticLabel: 'Bodyweight Squat',
-)
-```
-
-For the texts and muscles, add `data/exercises.json` to your app assets and read it with `jsonDecode`.
-
-### Web
-
-```html
-<video
-  src="https://cdn.jsdelivr.net/gh/JakhongirIzzatullaev/muscleframes@v0.1.0/media/bodyweight-squat/bodyweight-squat.mp4"
-  poster="https://cdn.jsdelivr.net/gh/JakhongirIzzatullaev/muscleframes@v0.1.0/media/bodyweight-squat/bodyweight-squat-poster.webp"
-  width="720" height="720"
-  autoplay loop muted playsinline
-  aria-label="Bodyweight Squat"
-></video>
-```
-
-## Host the media yourself
-
-By default all URLs point to jsDelivr. To serve the files from your own storage or CDN:
-
-1. Copy the `media/` folder of a tagged release to your hosting. Keep the layout `<id>/<id>.mp4`, `<id>/<id>.webp`, `<id>/<id>-poster.webp`.
-2. Serve `.mp4` as `video/mp4` and `.webp` as `image/webp`. For video, make sure the server supports range requests; Safari needs them.
-3. Pass the address of that folder as `mediaBase`:
-
-```ts
-const mediaBase = 'https://cdn.example.com/muscleframes'
-mediaUrl('bodyweight-squat', 'mp4', { mediaBase })
-// https://cdn.example.com/muscleframes/bodyweight-squat/bodyweight-squat.mp4
-```
-
-In Flutter or plain HTML, replace the part of the URL before `/<id>/`. Use files from the same release as your package version, and keep the [credit line](#license).
-
-The viewer in `site/` reads the same setting at build time from an environment variable:
-
-```sh
-VITE_MEDIA_BASE=https://cdn.example.com/muscleframes npm run build:site
+const url = mediaUrl('bodyweight-squat', 'mp4', {
+  mediaBase: 'https://cdn.example.com/muscleframes',
+}) // null until the animation is ready
 ```
 
 ## Exercises
@@ -159,6 +181,14 @@ VITE_MEDIA_BASE=https://cdn.example.com/muscleframes npm run build:site
 | Barbell Good Morning | `barbell-good-morning` | Barbell | Hamstrings, Spinal erectors | Planned |
 <!-- exercises:end -->
 
+## How it is made
+
+The figure and the animation are made in Blender. The clips are rendered as frames and exported to MP4 and WebP.
+
+AI was used in two places. The muscle artwork on the figure was created with the help of AI. The exercise instructions, tips and aliases were drafted with AI.
+
+Mistakes are possible. An exercise is marked `reviewed` only after a person has checked its text against the finished animation. That check is not a certification by a coach or a physiotherapist. The highlighted muscles are simplified and do not show measured muscle activity.
+
 ## Data format
 
 `data/exercises.json` follows [`schema/exercise.schema.json`](schema/exercise.schema.json). Muscle ids come from the `muscle_ids` list in the same file. An empty `equipment` array means bodyweight. `reviewed` turns `true` once a person has checked the texts against the finished animation.
@@ -176,6 +206,12 @@ npm test            # validator and package tests
 npm run dev         # exercise viewer
 npm run build:site  # static build in site/dist
 npm run readme      # refresh the status line and table in this file
+```
+
+The viewer loads clips from jsDelivr by default. To use another address, set it at build time:
+
+```sh
+VITE_MEDIA_BASE=https://cdn.example.com/muscleframes npm run build:site
 ```
 
 ### Adding animations

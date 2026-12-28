@@ -5,6 +5,8 @@ const custom = (import.meta.env.VITE_MEDIA_BASE as string | undefined)?.trim().r
 export const mediaBase = custom || DEFAULT_MEDIA_BASE
 export const isCustomBase = mediaBase !== DEFAULT_MEDIA_BASE
 
-const newIssue = 'https://github.com/JakhongirIzzatullaev/muscleframes/issues/new?template='
+const repo = 'https://github.com/JakhongirIzzatullaev/muscleframes'
+const newIssue = `${repo}/issues/new?template=`
+export const quickStartUrl = `${repo}#quick-start`
 export const requestUrl = `${newIssue}request-exercise.yml`
 export const customStyleUrl = `${newIssue}custom-style.yml`
