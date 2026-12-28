@@ -185,8 +185,6 @@ const url = mediaUrl('bodyweight-squat', 'mp4', {
 
 The figure and the animation are made in Blender. The clips are rendered as frames and exported to MP4 and WebP.
 
-AI was used in two places. The muscle artwork on the figure was created with the help of AI. The exercise instructions, tips and aliases were drafted with AI.
-
 Mistakes are possible. An exercise is marked `reviewed` only after a person has checked its text against the finished animation. That check is not a certification by a coach or a physiotherapist. The highlighted muscles are simplified and do not show measured muscle activity.
 
 ## Data format

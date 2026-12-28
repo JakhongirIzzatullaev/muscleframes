@@ -11,13 +11,28 @@ const equipment = ref<Equipment | 'none' | ''>('')
 <script setup lang="ts">
 import { exercises, filterExercises, muscleIds } from 'muscleframes'
 import { computed, onMounted } from 'vue'
-import { customStyleUrl, requestUrl } from './config'
-import ExerciseMedia from './ExerciseMedia.vue'
+import { customStyleUrl, npmPublished, repoUrl, requestSoonerUrl, requestUrl } from './config'
+import ExerciseCard from './ExerciseCard.vue'
+import HeroClip from './HeroClip.vue'
 import { equipmentLabel, equipmentText, muscleLabel } from './labels'
+import SelectMenu from './SelectMenu.vue'
+import { useCopy } from './useCopy'
 
-const usedMuscles = muscleIds.filter((id) => filterExercises({ muscle: id }).length > 0)
-const usedEquipment = [...new Set(exercises.flatMap((e) => e.equipment))]
-const readyCount = exercises.filter((e) => e.status === 'ready').length
+const INSTALL = 'npm install muscleframes'
+const { copy, label: copyLabel } = useCopy()
+
+const muscleOptions = [
+  { value: '' as const, label: 'All muscles' },
+  ...muscleIds.filter((id) => filterExercises({ muscle: id }).length > 0).map((id) => ({ value: id, label: muscleLabel(id) })),
+]
+const equipmentOptions = [
+  { value: '' as const, label: 'All equipment' },
+  { value: 'none' as const, label: equipmentLabel('none') },
+  ...[...new Set(exercises.flatMap((e) => e.equipment))].map((id) => ({ value: id, label: equipmentLabel(id) })),
+]
+
+const allReady = exercises.filter((e) => e.status === 'ready')
+const featured = allReady[0]
 
 const words = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
@@ -31,7 +46,8 @@ const results = computed(() => {
     return terms.every((term) => text.includes(term))
   })
 })
-
+const ready = computed(() => results.value.filter((e) => e.status === 'ready'))
+const planned = computed(() => results.value.filter((e) => e.status !== 'ready'))
 const filtered = computed(() => Boolean(query.value || muscle.value || equipment.value))
 
 function reset() {
@@ -44,35 +60,30 @@ onMounted(() => (document.title = 'MuscleFrames'))
 </script>
 
 <template>
-  <section class="intro">
-    <h1>Exercise animations for fitness apps</h1>
-    <p>A free set of {{ exercises.length }} exercises with muscle data and instructions. {{ readyCount }} of {{ exercises.length }} animations are ready.</p>
-    <p class="requests">
-      <a :href="requestUrl">Request an exercise</a>
-      <a :href="customStyleUrl">Order a custom style</a>
-    </p>
+  <section class="hero" :class="{ 'with-clip': featured }">
+    <div>
+      <h1>Exercise animations for fitness apps</h1>
+      <p>
+        A free set of {{ exercises.length }} exercises with highlighted muscles, instructions and data.
+        {{ allReady.length }} of {{ exercises.length }} animations are ready. Free for commercial apps with credit.
+      </p>
+      <div class="actions">
+        <a :href="repoUrl" class="button primary">Get it on GitHub</a>
+        <button v-if="npmPublished" type="button" class="button install" @click="copy(INSTALL)">
+          <code>{{ INSTALL }}</code> <span aria-live="polite">{{ copyLabel('Copy') }}</span>
+        </button>
+      </div>
+    </div>
+    <HeroClip v-if="featured" :exercise="featured" />
   </section>
 
   <form class="filters" role="search" @submit.prevent>
     <label class="search">
-      <span>Search</span>
+      <span class="field-label">Search</span>
       <input v-model="query" type="search" placeholder="Squat, RDL, press-up" />
     </label>
-    <label>
-      <span>Muscle</span>
-      <select v-model="muscle">
-        <option value="">All muscles</option>
-        <option v-for="id in usedMuscles" :key="id" :value="id">{{ muscleLabel(id) }}</option>
-      </select>
-    </label>
-    <label>
-      <span>Equipment</span>
-      <select v-model="equipment">
-        <option value="">All equipment</option>
-        <option value="none">{{ equipmentLabel('none') }}</option>
-        <option v-for="id in usedEquipment" :key="id" :value="id">{{ equipmentLabel(id) }}</option>
-      </select>
-    </label>
+    <SelectMenu v-model="muscle" label="Muscle" :options="muscleOptions" />
+    <SelectMenu v-model="equipment" label="Equipment" :options="equipmentOptions" />
   </form>
 
   <p class="count" aria-live="polite">
@@ -80,17 +91,36 @@ onMounted(() => (document.title = 'MuscleFrames'))
     <button v-if="filtered" type="button" class="link" @click="reset">Clear filters</button>
   </p>
 
-  <ul v-if="results.length" class="grid">
-    <li v-for="exercise in results" :key="exercise.id">
-      <RouterLink :to="`/exercise/${exercise.id}`" class="card">
-        <ExerciseMedia :exercise="exercise" />
-        <div class="card-text">
-          <h2>{{ exercise.name }}</h2>
-          <p class="muscles">{{ exercise.primary.map(muscleLabel).join(', ') }}</p>
-          <p>{{ equipmentText(exercise) }}</p>
+  <section v-if="ready.length" aria-labelledby="ready-title">
+    <h2 id="ready-title">Ready to use</h2>
+    <ul class="grid">
+      <li v-for="exercise in ready" :key="exercise.id"><ExerciseCard :exercise="exercise" /></li>
+    </ul>
+  </section>
+
+  <section v-if="planned.length" class="next" aria-labelledby="next-title">
+    <h2 id="next-title">Coming next</h2>
+    <p>The data is already there, the animation is on its way. Missing one? <a :href="requestUrl">Request an exercise</a>.</p>
+    <ul>
+      <li v-for="exercise in planned" :key="exercise.id">
+        <div>
+          <RouterLink :to="`/exercise/${exercise.id}`">{{ exercise.name }}</RouterLink>
+          <span>{{ exercise.primary.map(muscleLabel).join(', ') }}</span>
         </div>
-      </RouterLink>
-    </li>
-  </ul>
-  <p v-else class="empty">No exercise matches these filters.</p>
+        <a
+          :href="requestSoonerUrl(exercise.name, equipmentText(exercise))"
+          :aria-label="`Request ${exercise.name} sooner`" class="sooner"
+        >Request sooner</a>
+      </li>
+    </ul>
+  </section>
+
+  <p v-if="!results.length" class="empty">
+    No exercise matches these filters. <a :href="requestUrl">Request an exercise</a>
+  </p>
+
+  <section class="custom" aria-labelledby="custom-title">
+    <h2 id="custom-title">Need exercise animations in the colors and character of your own app?</h2>
+    <a :href="customStyleUrl" class="button primary">Order a custom style</a>
+  </section>
 </template>

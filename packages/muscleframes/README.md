@@ -21,6 +21,6 @@ Without `mediaBase` the URLs point to jsDelivr. Use that only for tests and demo
 
 Formats: `mp4`, `webp` (animated), `poster` (still WebP).
 
-The muscle artwork in the clips was created with the help of AI, and the exercise texts were drafted with AI. The `reviewed` field shows which texts a person has checked.
+The `reviewed` field shows which texts a person has checked against the finished animation.
 
 Code is MIT. Exercise data and media are CC BY 4.0; the `ATTRIBUTION` export holds a ready-made credit line.

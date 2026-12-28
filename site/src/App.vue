@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { repoUrl } from './config'
 
 const theme = ref(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
@@ -20,9 +21,16 @@ function toggleTheme() {
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8" /></svg>
       MuscleFrames
     </RouterLink>
-    <button type="button" class="button" @click="toggleTheme">
-      {{ theme === 'dark' ? 'Light theme' : 'Dark theme' }}
-    </button>
+    <nav>
+      <a :href="repoUrl" class="button">GitHub</a>
+      <button
+        type="button" class="button icon"
+        :aria-label="theme === 'dark' ? 'Use light theme' : 'Use dark theme'" @click="toggleTheme"
+      >
+        <svg v-if="theme === 'dark'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.5 12H22M4.9 4.900l1.8 1.800M17.3 17.300l1.8 1.800M4.9 19.100l1.8-1.800M17.3 6.700l1.8-1.8" /></svg>
+        <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z" /></svg>
+      </button>
+    </nav>
   </header>
   <main><RouterView /></main>
   <footer>

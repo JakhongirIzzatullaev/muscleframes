@@ -1,31 +1,42 @@
 <script setup lang="ts">
-import { getExercise } from 'muscleframes'
+import { ATTRIBUTION, getExercise, mediaUrl } from 'muscleframes'
 import { computed, ref, watch } from 'vue'
-import { isCustomBase, quickStartUrl } from './config'
+import { isCustomBase, mediaBase, quickStartUrl } from './config'
 import ExerciseMedia from './ExerciseMedia.vue'
 import { equipmentText, muscleLabel } from './labels'
 import { snippetsFor } from './snippets'
+import { useCopy } from './useCopy'
 
 const props = defineProps<{ id: string }>()
 const exercise = computed(() => getExercise(props.id))
 const snippets = computed(() => (exercise.value ? snippetsFor(exercise.value) : []))
 const selected = ref(0)
-const copyState = ref<'idle' | 'copied' | 'failed'>('idle')
-const copyText = { idle: 'Copy code', copied: 'Copied', failed: 'Copy failed' }
-let timer: ReturnType<typeof setTimeout> | undefined
+const { state: codeState, copy: copyCode, label: codeLabel } = useCopy()
+const { copy: copyCredit, label: creditLabel } = useCopy()
 
-async function copy() {
+const downloads = computed(() =>
+  (['mp4', 'webp'] as const).flatMap((format) => {
+    const url = mediaUrl(props.id, format, { mediaBase })
+    return url ? [{ url, name: `${props.id}.${format}`, label: `Download ${format === 'mp4' ? 'MP4' : 'WebP'}` }] : []
+  }),
+)
+
+// Browsers ignore the download attribute for files from another site, so fetch the file first.
+async function download(url: string, name: string) {
   try {
-    await navigator.clipboard.writeText(snippets.value[selected.value]!.code)
-    copyState.value = 'copied'
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(String(response.status))
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(await response.blob())
+    link.download = name
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
   } catch {
-    copyState.value = 'failed'
+    window.location.assign(url)
   }
-  clearTimeout(timer)
-  timer = setTimeout(() => (copyState.value = 'idle'), 2000)
 }
 
-watch(selected, () => (copyState.value = 'idle'))
+watch(selected, () => (codeState.value = 'idle'))
 watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFrames`), { immediate: true })
 </script>
 
@@ -33,7 +44,21 @@ watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFram
   <RouterLink to="/" class="back">All exercises</RouterLink>
 
   <article v-if="exercise" class="detail">
-    <ExerciseMedia :exercise="exercise" animated />
+    <div>
+      <ExerciseMedia :exercise="exercise" />
+      <template v-if="downloads.length">
+        <div class="actions">
+          <a
+            v-for="file in downloads" :key="file.name" :href="file.url" :download="file.name"
+            class="button primary" @click.prevent="download(file.url, file.name)"
+          >{{ file.label }}</a>
+        </div>
+        <p class="license">
+          <span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: free for commercial use with credit.</span>
+          <button type="button" class="link" aria-live="polite" @click="copyCredit(ATTRIBUTION)">{{ creditLabel('Copy credit line') }}</button>
+        </p>
+      </template>
+    </div>
 
     <div class="info">
       <h1>{{ exercise.name }}</h1>
@@ -70,7 +95,7 @@ watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFram
             type="button" :aria-pressed="selected === index" @click="selected = index"
           >{{ snippet.name }}</button>
         </div>
-        <button type="button" class="button primary" aria-live="polite" @click="copy">{{ copyText[copyState] }}</button>
+        <button type="button" class="button primary copy" aria-live="polite" @click="copyCode(snippets[selected]!.code)">{{ codeLabel('Copy code') }}</button>
       </div>
       <pre tabindex="0"><code>{{ snippets[selected]?.code }}</code></pre>
     </section>
