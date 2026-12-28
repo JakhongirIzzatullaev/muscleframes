@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { mediaUrl, type Exercise } from 'muscleframes'
 import { computed } from 'vue'
+import { mediaBase } from './config'
 
 const props = defineProps<{ exercise: Exercise; animated?: boolean }>()
-const video = computed(() => mediaUrl(props.exercise.id, 'mp4'))
-const poster = computed(() => mediaUrl(props.exercise.id, 'poster'))
+const video = computed(() => mediaUrl(props.exercise.id, 'mp4', { mediaBase }))
+const poster = computed(() => mediaUrl(props.exercise.id, 'poster', { mediaBase }))
 </script>
 
 <template>

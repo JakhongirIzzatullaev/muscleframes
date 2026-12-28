@@ -1,5 +1,5 @@
 import type { Exercise } from 'muscleframes'
-import pkg from '../../packages/muscleframes/package.json'
+import { isCustomBase, mediaBase } from './config'
 
 export interface Snippet {
   name: string
@@ -7,7 +7,8 @@ export interface Snippet {
 }
 
 export function snippetsFor({ id, name }: Exercise): Snippet[] {
-  const base = `https://cdn.jsdelivr.net/gh/JakhongirIzzatullaev/muscleframes@v${pkg.version}/media/${id}/${id}`
+  const base = `${mediaBase}/${id}/${id}`
+  const options = isCustomBase ? `, { mediaBase: '${mediaBase}' }` : ''
   return [
     {
       name: 'React Native',
@@ -15,8 +16,8 @@ export function snippetsFor({ id, name }: Exercise): Snippet[] {
 import { mediaUrl } from 'muscleframes'
 
 <Image
-  source={mediaUrl('${id}', 'webp')}
-  placeholder={mediaUrl('${id}', 'poster')}
+  source={mediaUrl('${id}', 'webp'${options})}
+  placeholder={mediaUrl('${id}', 'poster'${options})}
   accessibilityLabel="${name}"
   style={{ width: '100%', aspectRatio: 1 }}
 />`,

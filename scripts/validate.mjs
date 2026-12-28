@@ -2,31 +2,11 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Ajv from 'ajv'
-import { mp4Info, webpInfo } from './media-size.mjs'
+import { MAX_TOTAL, checkMedia, mediaFiles } from './media-check.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const schema = JSON.parse(readFileSync(join(ROOT, 'schema/exercise.schema.json'), 'utf8'))
 const checkSchema = new Ajv({ allErrors: true }).compile(schema)
-
-const MB = 1024 * 1024
-// Default jsDelivr limits for GitHub-hosted files.
-const MAX_FILE = 20 * MB
-const MAX_TOTAL = 150 * MB
-
-export const mediaFiles = (id) => [`${id}.mp4`, `${id}.webp`, `${id}-poster.webp`]
-
-function checkFile(path, { width, height }) {
-  const buf = readFileSync(path)
-  const info = path.endsWith('.mp4') ? mp4Info(buf) : webpInfo(buf)
-  if (info.width !== width || info.height !== height) {
-    throw new Error(`is ${info.width}x${info.height}, expected ${width}x${height}`)
-  }
-  if (path.endsWith('-poster.webp')) {
-    if (info.animated) throw new Error('poster must be a still image')
-  } else if (path.endsWith('.webp') && !info.animated) {
-    throw new Error('must be an animated WebP')
-  }
-}
 
 /** Returns a list of problems; an empty list means the dataset is valid. */
 export function validate(data, mediaDir) {
@@ -74,19 +54,10 @@ export function validate(data, mediaDir) {
     }
     for (const file of expected) {
       const path = join(dir, file)
-      if (!existsSync(path)) {
-        if (ex.status === 'ready') errors.push(`${label}: status is "ready" but media/${ex.id}/${file} is missing`)
-        continue
-      }
-      const bytes = statSync(path).size
-      total += bytes
-      if (bytes > MAX_FILE) errors.push(`${label}: ${file} is larger than 20 MB`)
-      if (ex.status !== 'ready') continue
-      try {
-        checkFile(path, size)
-      } catch (error) {
-        errors.push(`${label}: ${file} ${error.message}`)
-      }
+      if (existsSync(path)) total += statSync(path).size
+    }
+    if (ex.status === 'ready') {
+      errors.push(...checkMedia(ex.id, (file) => join(dir, file), size).map((e) => `${label}: ${e}`))
     }
   })
 

@@ -11,6 +11,7 @@ const equipment = ref<Equipment | 'none' | ''>('')
 <script setup lang="ts">
 import { exercises, filterExercises, muscleIds } from 'muscleframes'
 import { computed, onMounted } from 'vue'
+import { customStyleUrl, requestUrl } from './config'
 import ExerciseMedia from './ExerciseMedia.vue'
 import { equipmentLabel, equipmentText, muscleLabel } from './labels'
 
@@ -46,6 +47,10 @@ onMounted(() => (document.title = 'MuscleFrames'))
   <section class="intro">
     <h1>Exercise animations for fitness apps</h1>
     <p>A free set of {{ exercises.length }} exercises with muscle data and instructions. {{ readyCount }} of {{ exercises.length }} animations are ready.</p>
+    <p class="requests">
+      <a :href="requestUrl">Request an exercise</a>
+      <a :href="customStyleUrl">Order a custom style</a>
+    </p>
   </section>
 
   <form class="filters" role="search" @submit.prevent>

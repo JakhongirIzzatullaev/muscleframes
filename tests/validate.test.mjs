@@ -3,8 +3,11 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, test } from 'node:test'
-import { mp4Info, webpInfo } from '../scripts/media-size.mjs'
-import { mediaFiles, validate } from '../scripts/validate.mjs'
+import { fileURLToPath } from 'node:url'
+import { mediaFiles } from '../scripts/media-check.mjs'
+import { mp4Info, webpInfo } from '../scripts/media-info.mjs'
+import { validate } from '../scripts/validate.mjs'
+import { mp4, webp } from './fixtures.mjs'
 
 const source = readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8')
 let data
@@ -12,34 +15,12 @@ let media
 
 beforeEach(() => {
   data = JSON.parse(source)
+  // Start from "all planned" however many animations the real set has.
+  for (const exercise of data.exercises) exercise.status = 'planned'
   media = mkdtempSync(join(tmpdir(), 'mf-test-'))
 })
 afterEach(() => rmSync(media, { recursive: true, force: true }))
 
-// Header-only buffers: enough for the parser, not playable media.
-const box = (type, ...parts) => {
-  const body = Buffer.concat(parts)
-  const head = Buffer.alloc(8)
-  head.writeUInt32BE(body.length + 8)
-  head.write(type, 4, 'latin1')
-  return Buffer.concat([head, body])
-}
-const mp4 = (width, height) => {
-  const tkhd = Buffer.alloc(84)
-  tkhd.writeUInt32BE(width * 65536, 76)
-  tkhd.writeUInt32BE(height * 65536, 80)
-  const audio = box('trak', box('tkhd', Buffer.alloc(84)))
-  return Buffer.concat([box('ftyp', Buffer.from('isom')), box('moov', audio, box('trak', box('tkhd', tkhd)))])
-}
-const webp = (width, height, animated) => {
-  const buf = Buffer.alloc(30)
-  buf.write('RIFF', 0, 'latin1')
-  buf.write('WEBPVP8X', 8, 'latin1')
-  buf[20] = animated ? 0x02 : 0
-  buf.writeUIntLE(width - 1, 24, 3)
-  buf.writeUIntLE(height - 1, 27, 3)
-  return buf
-}
 const addMedia = (id, size = 720) => {
   mkdirSync(join(media, id))
   const [video, animation, poster] = mediaFiles(id)
@@ -50,8 +31,9 @@ const addMedia = (id, size = 720) => {
 const expectError = (pattern) => assert.match(validate(data, media).join('\n'), pattern)
 
 test('the dataset is valid and has 40 exercises', () => {
-  assert.equal(data.exercises.length, 40)
-  assert.deepEqual(validate(data, media), [])
+  const real = JSON.parse(source)
+  assert.equal(real.exercises.length, 40)
+  assert.deepEqual(validate(real, fileURLToPath(new URL('../media', import.meta.url))), [])
 })
 
 test('rejects duplicate ids', () => {

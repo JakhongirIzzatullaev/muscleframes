@@ -1,0 +1,37 @@
+name: Custom style
+description: Ask for exercise animations in the style of your app
+title: "Custom style: "
+body:
+  - type: markdown
+    attributes:
+      value: Issues can be read by anyone with access to this repository. Leave out contact details and anything confidential.
+  - type: textarea
+    id: colors
+    attributes:
+      label: Colors
+      description: Background, character and muscle highlight. Hex codes work best.
+      placeholder: "Background #FFFFFF, highlight #2F6BFF"
+    validations:
+      required: true
+  - type: textarea
+    id: character
+    attributes:
+      label: Character
+      description: Describe the character you want, such as body type, clothing and level of detail.
+    validations:
+      required: true
+  - type: input
+    id: clips
+    attributes:
+      label: Number of clips
+      placeholder: "25"
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      description: A date, or "flexible".
+      placeholder: End of March
+    validations:
+      required: true

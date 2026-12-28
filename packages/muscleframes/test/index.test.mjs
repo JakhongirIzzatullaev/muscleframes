@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { exercises, filterExercises, getExercise, mediaUrl, muscleIds } from '../dist/index.js'
+import { DEFAULT_MEDIA_BASE, exercises, filterExercises, getExercise, mediaUrl, muscleIds } from '../dist/index.js'
 
 const source = JSON.parse(readFileSync(new URL('../../../data/exercises.json', import.meta.url), 'utf8'))
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
@@ -50,4 +50,9 @@ test('mediaUrl builds pinned jsDelivr URLs for ready exercises', (t) => {
   assert.equal(mediaUrl('push-up', 'mp4'), `${base}.mp4`)
   assert.equal(mediaUrl('push-up', 'webp'), `${base}.webp`)
   assert.equal(mediaUrl('push-up', 'poster'), `${base}-poster.webp`)
+  assert.equal(mediaUrl('push-up', 'mp4', { mediaBase: DEFAULT_MEDIA_BASE }), `${base}.mp4`)
+  assert.equal(mediaUrl('push-up', 'mp4', {}), `${base}.mp4`)
+  for (const mediaBase of ['https://cdn.example.com/mf', 'https://cdn.example.com/mf/']) {
+    assert.equal(mediaUrl('push-up', 'webp', { mediaBase }), 'https://cdn.example.com/mf/push-up/push-up.webp')
+  }
 })

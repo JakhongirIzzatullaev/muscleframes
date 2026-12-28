@@ -1,0 +1,28 @@
+name: Request an exercise
+description: Suggest an exercise for the free set
+title: "Exercise request: "
+body:
+  - type: input
+    id: exercise
+    attributes:
+      label: Exercise
+      description: The common name. Add a variation if it matters.
+      placeholder: Cable face pull, rope handle
+    validations:
+      required: true
+  - type: input
+    id: equipment
+    attributes:
+      label: Equipment
+      description: Write "none" for a bodyweight exercise.
+      placeholder: Cable machine, rope
+    validations:
+      required: true
+  - type: textarea
+    id: app
+    attributes:
+      label: What app is it for?
+      description: A sentence or two is enough. A link is welcome. Issues can be read by anyone with access to this repository, so leave out private details.
+      placeholder: A home workout app for beginners, built with Flutter
+    validations:
+      required: true

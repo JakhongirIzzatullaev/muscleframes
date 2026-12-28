@@ -50,6 +50,9 @@ button { cursor: pointer; }
 .intro { padding: 40px 0 32px; }
 .intro p { margin-top: 12px; max-width: 60ch; color: var(--muted); }
 
+.requests { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.requests a { padding: 4px 0; color: var(--accent-text); }
+
 .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
 .filters span { display: block; margin-bottom: 6px; font-size: 0.875rem; color: var(--muted); }
 .filters input, .filters select {

@@ -24,3 +24,6 @@ packages/muscleframes/LICENSE-DATA
 *.exr
 /renders/
 /source/
+
+# Temporary folder of scripts/add-media.mjs
+/.add-media-*/

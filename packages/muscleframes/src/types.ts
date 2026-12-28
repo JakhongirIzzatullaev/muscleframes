@@ -23,6 +23,11 @@ export interface Exercise {
 
 export type MediaFormat = 'mp4' | 'webp' | 'poster'
 
+export interface MediaOptions {
+  /** Address of the media folder, without the exercise id. Defaults to DEFAULT_MEDIA_BASE. */
+  mediaBase?: string
+}
+
 export interface ExerciseFilter {
   /** Matches primary and secondary muscles unless primaryOnly is set. */
   muscle?: MuscleId
