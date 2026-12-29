@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { addClips } from '../scripts/add-clip.mjs'
+import { removeClips } from '../scripts/remove-clip.mjs'
 import { mediaFiles } from '../scripts/media-check.mjs'
 import { mp4Info, webpInfo } from '../scripts/media-info.mjs'
 
@@ -53,6 +54,14 @@ test('converts and publishes a clip, then skips it in a folder', { skip }, async
   mkdirSync(folder)
   cpSync(clip, join(folder, `${ID}.mp4`))
   assert.deepEqual(await addClips(folder, { root }), [])
+
+  await assert.rejects(removeClips([ID, 'plank'], { root }), /No published animation: plank/)
+  assert.equal(statusOf(), 'ready')
+  await removeClips([ID], { root })
+  assert.equal(statusOf(), 'planned')
+  assert.equal(existsSync(join(root, 'media', ID)), false)
+  assert.deepEqual(readdirSync(join(root, 'docs/grid')), [])
+  assert.match(readFileSync(join(root, 'README.md'), 'utf8'), /\*\*0 of 40 animations are ready/)
 })
 
 test('takes the poster from the working position or from a given frame', { skip }, async () => {

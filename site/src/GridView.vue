@@ -11,6 +11,7 @@ const equipment = ref<Equipment | 'none' | ''>('')
 <script setup lang="ts">
 import { exercises, filterExercises, muscleIds } from 'muscleframes'
 import { computed, onMounted } from 'vue'
+import { featuredOf } from '../../scripts/featured.mjs'
 import { customStyleUrl, npmPublished, repoUrl, requestUrl } from './config'
 import ExerciseCard from './ExerciseCard.vue'
 import { equipmentLabel, muscleLabel } from './labels'
@@ -33,7 +34,7 @@ const equipmentOptions = [
 ]
 
 const allReady = exercises.filter((e) => e.status === 'ready')
-const featured = allReady.find((e) => e.id === 'barbell-back-squat') ?? allReady[0]
+const featured = featuredOf(exercises)[0]
 
 const readyText = allReady.length === exercises.length
   ? `${exercises.length} exercises, all animated.`
@@ -49,7 +50,7 @@ const results = computed(() => {
   }).filter((e) => {
     const text = words([e.name, ...e.aliases].join(' '))
     return terms.every((term) => text.includes(term))
-  })
+  }).sort((a, b) => Number(b.status === 'ready') - Number(a.status === 'ready'))
 })
 const filtered = computed(() => Boolean(query.value || muscle.value || equipment.value))
 

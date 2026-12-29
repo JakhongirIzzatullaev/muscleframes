@@ -44,6 +44,8 @@ The poster shows the working position, such as the bottom of a squat. The comman
 npm run add-clip -- path/to/push-up.mp4 --poster 48
 ```
 
+To take an animation back, run `npm run remove-clip -- push-up`. It deletes the files and marks the exercise as planned.
+
 Do not commit scenes, raw renders or material made by others.
 
 ## License

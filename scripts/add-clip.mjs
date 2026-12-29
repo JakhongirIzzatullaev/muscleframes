@@ -2,15 +2,31 @@
 // Converts finished clips, checks the result, copies it to media/<id>/ and updates the data and README.md.
 // A folder may hold clips that are already published; they are skipped unless --replace is given.
 // --poster picks the still by frame number (30 per second). For published clips it rebuilds only the still.
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { addMedia } from './add-media.mjs'
 import { convertClip, makeGridClip, makePoster } from './convert.mjs'
-import { FEATURED, gridFile } from './readme.mjs'
+import { featuredOf } from './featured.mjs'
+import { gridFile } from './readme.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
+
+/** Keeps docs/grid in step with the README grid. Clips in `changed` are made again. */
+export async function updateGrid(root, changed = []) {
+  const { exercises } = JSON.parse(readFileSync(join(root, 'data/exercises.json'), 'utf8'))
+  const ids = featuredOf(exercises).map((e) => e.id)
+  mkdirSync(join(root, 'docs/grid'), { recursive: true })
+  for (const file of readdirSync(join(root, 'docs/grid'))) {
+    if (file.endsWith('.webp') && !ids.includes(file.slice(0, -5))) rmSync(join(root, 'docs/grid', file))
+  }
+  for (const id of ids) {
+    if (changed.includes(id) || !existsSync(join(root, gridFile(id)))) {
+      await makeGridClip(join(root, 'media', id, `${id}.mp4`), join(root, gridFile(id)))
+    }
+  }
+}
 
 export async function addClips(path, { root = ROOT, replace = false, poster, log = () => {} } = {}) {
   const { exercises, output } = JSON.parse(readFileSync(join(root, 'data/exercises.json'), 'utf8'))
@@ -44,11 +60,7 @@ export async function addClips(path, { root = ROOT, replace = false, poster, log
       await convertClip(file, id, temp, output, frame)
     }
     const ids = addMedia(temp, { root, replace })
-    for (const id of ids.filter((id) => FEATURED.includes(id))) {
-      if (replace || !existsSync(join(root, gridFile(id)))) {
-        await makeGridClip(join(root, 'media', id, `${id}.mp4`), join(root, gridFile(id)))
-      }
-    }
+    await updateGrid(root, ids)
     return ids
   } finally {
     rmSync(temp, { recursive: true, force: true })

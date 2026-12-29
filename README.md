@@ -19,7 +19,7 @@ Free looping exercise animations with highlighted muscles, ready to drop into a 
 **40 exercises, all animated.**
 <!-- status:end -->
 
-[Quick start](#quick-start) · [Code examples](#code-examples) · [All exercises](#exercises) · [Data format](#data-format) · [License](#license)
+[**Browse the animations**](https://jakhongirizzatullaev.github.io/muscleframes/) · [Quick start](#quick-start) · [Code examples](#code-examples) · [All exercises](#exercises) · [Data format](#data-format) · [License](#license)
 
 - Seamless loops, 720x720, 30 fps, dark background (`#0D0F11`)
 - Each animation as MP4, animated WebP and a still poster
@@ -36,10 +36,12 @@ Free looping exercise animations with highlighted muscles, ready to drop into a 
 
 2. Copy an animation into your app. For a web project with a `public` folder:
 
+   <!-- copy:start -->
    ```sh
    mkdir -p my-app/public/exercises
    cp muscleframes/media/push-up/* my-app/public/exercises/
    ```
+   <!-- copy:end -->
 
    To take every animation, copy `muscleframes/media/*/*` instead.
 
@@ -51,7 +53,7 @@ Free looping exercise animations with highlighted muscles, ready to drop into a 
 | `<id>.webp` | Image components. No video player needed. |
 | `<id>-poster.webp` | Still image of the working position, for lists and loading states. |
 
-To browse, search and filter everything on your computer, start the viewer (Node.js 22.12 or newer):
+The [viewer](https://jakhongirizzatullaev.github.io/muscleframes/) has search, filters and downloads for every exercise. To run it on your computer (Node.js 22.12 or newer):
 
 ```sh
 cd muscleframes
@@ -235,9 +237,9 @@ The texts are general information, not medical or training advice. Highlighted m
 
 ## Plans
 
+- Finish the remaining animations
 - Check every text against its animation
 - Publish the npm package
-- Put the viewer online
 
 Changes are listed in the [changelog](CHANGELOG.md). To help, read [CONTRIBUTING.md](CONTRIBUTING.md). If you need clips in the colors of your own app, [describe the style](https://github.com/JakhongirIzzatullaev/muscleframes/issues/new?template=custom-style.yml).
 
