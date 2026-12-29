@@ -38,7 +38,7 @@ export function renderReadme(text, exercises, labels) {
   const row = (e) => {
     const equipment = (e.equipment.length ? e.equipment : ['none']).map((id) => label(labels.equipment, id)).join(', ')
     const preview = e.media
-      ? `<a href="${e.media.mp4}"><img src="${e.media.poster}" width="96" height="96" alt="${e.name}"></a>`
+      ? `<a href="${e.media.mp4}"><img src="${e.media.poster}" width="96" alt="${e.name}"></a>`
       : 'Coming soon'
     const secondary = e.secondary.length ? `<br>${muscles(e.secondary)}` : ''
     return `| ${preview} | **${e.name}**<br>\`${e.id}\` | **${muscles(e.primary)}**${secondary} | ${equipment} |`
