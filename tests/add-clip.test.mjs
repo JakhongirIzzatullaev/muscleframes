@@ -55,6 +55,28 @@ test('converts and publishes a clip, then skips it in a folder', { skip }, async
   assert.deepEqual(await addClips(folder, { root }), [])
 })
 
+test('takes the poster from the working position or from a given frame', { skip }, async () => {
+  // White square that rests at the left, moves to the right, rests there from 0.4 s to 0.8 s and returns.
+  const x = "if(lt(t,0.4),0,if(lt(t,0.8),480,0))"
+  const draw = `color=black:size=720x720:rate=30:duration=1.2[b];color=white:size=240x240:rate=30:duration=1.2[w];[b][w]overlay=x='${x}':y=240`
+  assert.equal(spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', draw, '-pix_fmt', 'yuv420p', clip]).status, 0)
+  const frames = []
+  const log = (line) => frames.push(Number(/poster from frame (\d+)/.exec(line)?.[1]))
+  await addClips(clip, { root })
+  const poster = join(root, 'media', ID, `${ID}-poster.webp`)
+  const automatic = readFileSync(poster)
+  const video = readFileSync(join(root, 'media', ID, `${ID}.mp4`))
+
+  await addClips(clip, { root, poster: '0', log })
+  assert.notDeepEqual(readFileSync(poster), automatic)
+  await addClips(clip, { root, poster: 'auto', log })
+  assert.deepEqual(readFileSync(poster), automatic)
+  assert.equal(frames[0], 0)
+  assert.ok(frames[1] >= 16 && frames[1] <= 19, `frame ${frames[1]}`)
+  assert.deepEqual(readFileSync(join(root, 'media', ID, `${ID}.mp4`)), video)
+  await assert.rejects(addClips(clip, { root, poster: '999' }), /has frames 0 to 35, not 999/)
+})
+
 test('refuses clips that are too small or not square', { skip }, async () => {
   for (const size of ['480x480', '1280x720']) {
     record(size)

@@ -49,7 +49,7 @@ Free looping exercise animations with highlighted muscles, ready to drop into a 
 | --- | --- |
 | `<id>.mp4` | Web and native video players. Several times smaller than the WebP. |
 | `<id>.webp` | Image components. No video player needed. |
-| `<id>-poster.webp` | First frame, for lists and loading states. |
+| `<id>-poster.webp` | Still image of the working position, for lists and loading states. |
 
 To browse, search and filter everything on your computer, start the viewer (Node.js 22.12 or newer):
 

@@ -38,6 +38,12 @@ The command converts the clip, checks the result, copies it to `media/<id>/`, ma
 
 Pass a folder to publish every new clip in it. Add `--replace` to overwrite published ones.
 
+The poster shows the working position, such as the bottom of a squat. The command finds that frame by itself. To choose another one, give its number (30 frames per second); for a published clip this changes only the poster:
+
+```sh
+npm run add-clip -- path/to/push-up.mp4 --poster 48
+```
+
 Do not commit scenes, raw renders or material made by others.
 
 ## License

@@ -1,17 +1,18 @@
-// npm run add-clip -- <id>.mp4 | <folder> [--replace]
+// npm run add-clip -- <id>.mp4 | <folder> [--replace] [--poster <frame>|auto]
 // Converts finished clips, checks the result, copies it to media/<id>/ and updates the data and README.md.
 // A folder may hold clips that are already published; they are skipped unless --replace is given.
+// --poster picks the still by frame number (30 per second). For published clips it rebuilds only the still.
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { addMedia } from './add-media.mjs'
-import { convertClip, makeGridClip } from './convert.mjs'
+import { convertClip, makeGridClip, makePoster } from './convert.mjs'
 import { FEATURED, gridFile } from './readme.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
-export async function addClips(path, { root = ROOT, replace = false, log = () => {} } = {}) {
+export async function addClips(path, { root = ROOT, replace = false, poster, log = () => {} } = {}) {
   const { exercises, output } = JSON.parse(readFileSync(join(root, 'data/exercises.json'), 'utf8'))
   const status = new Map(exercises.map((e) => [e.id, e.status]))
   const isFolder = statSync(path).isDirectory()
@@ -20,6 +21,17 @@ export async function addClips(path, { root = ROOT, replace = false, log = () =>
 
   const unknown = clips.filter(({ id }) => !status.has(id))
   if (unknown.length) throw new Error(unknown.map(({ file }) => `${basename(file)}: the file name must be an exercise id from data/exercises.json`).join('\n'))
+  const frame = poster === undefined || poster === 'auto' ? undefined : Number(poster)
+  if (frame !== undefined && isFolder) throw new Error('--poster with a frame number needs a single clip')
+
+  if (poster !== undefined && !replace) {
+    const published = clips.filter(({ id }) => status.get(id) === 'ready')
+    for (const { file, id } of published) {
+      const used = await makePoster(file, join(root, 'media', id, `${id}-poster.webp`), output, frame)
+      log(`${id}: poster from frame ${used}`)
+    }
+    if (published.length === clips.length) return []
+  }
   const todo = clips.filter(({ id }) => replace || !isFolder || status.get(id) !== 'ready')
   if (clips.length > todo.length) log(`${clips.length - todo.length} already published, skipped`)
   if (!todo.length) return []
@@ -29,7 +41,7 @@ export async function addClips(path, { root = ROOT, replace = false, log = () =>
     for (const [index, { file, id }] of todo.entries()) {
       if (!replace && status.get(id) === 'ready') throw new Error(`${id} is already published; add --replace to overwrite it`)
       log(`[${index + 1}/${todo.length}] ${id}`)
-      await convertClip(file, id, temp, output)
+      await convertClip(file, id, temp, output, frame)
     }
     const ids = addMedia(temp, { root, replace })
     for (const id of ids.filter((id) => FEATURED.includes(id))) {
@@ -45,15 +57,17 @@ export async function addClips(path, { root = ROOT, replace = false, log = () =>
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2)
+  const at = args.indexOf('--poster')
+  const poster = at < 0 ? undefined : args.splice(at, 2)[1]
   const paths = args.filter((a) => a !== '--replace')
-  if (paths.length !== 1 || paths[0].startsWith('-')) {
-    console.error('Usage: npm run add-clip -- <id>.mp4 | <folder> [--replace]')
+  if (paths.length !== 1 || paths[0].startsWith('-') || (at >= 0 && !/^(\d+|auto)$/.test(poster ?? ''))) {
+    console.error('Usage: npm run add-clip -- <id>.mp4 | <folder> [--replace] [--poster <frame>|auto]')
     process.exit(2)
   }
   try {
     // npm changes the working directory; INIT_CWD is where the command was typed.
     const path = resolve(process.env.INIT_CWD ?? '.', paths[0])
-    const ids = await addClips(path, { replace: args.includes('--replace'), log: console.log })
+    const ids = await addClips(path, { replace: args.includes('--replace'), poster, log: console.log })
     console.log(ids.length ? `✓ ${ids.length} published: ${ids.join(', ')}` : 'Nothing new to publish.')
   } catch (error) {
     console.error(error.message.split('\n').map((line) => `✗ ${line}`).join('\n'))
