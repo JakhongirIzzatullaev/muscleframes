@@ -237,7 +237,6 @@ The texts are general information, not medical or training advice. Highlighted m
 
 ## Plans
 
-- Finish the remaining animations
 - Check every text against its animation
 - Publish the npm package
 
