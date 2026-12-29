@@ -32,7 +32,7 @@ onBeforeUnmount(() => observer?.disconnect())
     <RouterLink :to="`/exercise/${exercise.id}`">
       <LoopVideo :exercise="exercise" :playing="playing" />
       <div class="card-text">
-        <h3>{{ exercise.name }}</h3>
+        <h2>{{ exercise.name }}</h2>
         <p class="muscles">{{ exercise.primary.map(muscleLabel).join(', ') }}</p>
         <p>{{ equipmentText(exercise) }}</p>
       </div>

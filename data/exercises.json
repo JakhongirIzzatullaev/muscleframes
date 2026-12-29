@@ -463,8 +463,13 @@
         "Tighten your midsection so your body does not lean back.",
         "Use a steady tempo in both directions."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-front-raise/dumbbell-front-raise.mp4",
+        "webp": "media/dumbbell-front-raise/dumbbell-front-raise.webp",
+        "poster": "media/dumbbell-front-raise/dumbbell-front-raise-poster.webp"
+      }
     },
     {
       "id": "dumbbell-reverse-fly",
@@ -578,8 +583,13 @@
         "Keep your torso upright as you land.",
         "If you wobble, step slightly wider instead of longer."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/forward-lunge/forward-lunge.mp4",
+        "webp": "media/forward-lunge/forward-lunge.webp",
+        "poster": "media/forward-lunge/forward-lunge-poster.webp"
+      }
     },
     {
       "id": "glute-bridge",
@@ -686,8 +696,13 @@
         "Push the floor away with your forearm so you do not sink into the shoulder.",
         "Bend the bottom knee and rest it on the floor for an easier version."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/side-plank/side-plank.mp4",
+        "webp": "media/side-plank/side-plank.webp",
+        "poster": "media/side-plank/side-plank-poster.webp"
+      }
     },
     {
       "id": "crunch",
@@ -752,8 +767,13 @@
         "Turn from the ribs instead of pulling the elbow across.",
         "Go slowly enough to straighten each leg fully."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/bicycle-crunch/bicycle-crunch.mp4",
+        "webp": "media/bicycle-crunch/bicycle-crunch.webp",
+        "poster": "media/bicycle-crunch/bicycle-crunch-poster.webp"
+      }
     },
     {
       "id": "lying-leg-raise",
@@ -784,8 +804,13 @@
         "Shorten the range if your lower back lifts away from the floor.",
         "Bend the knees a little to make each rep easier."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/lying-leg-raise/lying-leg-raise.mp4",
+        "webp": "media/lying-leg-raise/lying-leg-raise.webp",
+        "poster": "media/lying-leg-raise/lying-leg-raise-poster.webp"
+      }
     },
     {
       "id": "mountain-climber",
@@ -817,8 +842,13 @@
         "Keep your hips level with your shoulders instead of letting them bounce.",
         "Start slow and add speed only while the position holds."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/mountain-climber/mountain-climber.mp4",
+        "webp": "media/mountain-climber/mountain-climber.webp",
+        "poster": "media/mountain-climber/mountain-climber-poster.webp"
+      }
     },
     {
       "id": "superman",
@@ -849,8 +879,13 @@
         "Reach long through fingers and toes rather than aiming for maximum height.",
         "Keep your eyes on the floor so the neck follows the spine."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/superman/superman.mp4",
+        "webp": "media/superman/superman.webp",
+        "poster": "media/superman/superman-poster.webp"
+      }
     },
     {
       "id": "bird-dog",
@@ -882,8 +917,13 @@
         "Imagine balancing a cup of water on your lower back.",
         "Keep both hips facing the floor as the leg extends."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/bird-dog/bird-dog.mp4",
+        "webp": "media/bird-dog/bird-dog.webp",
+        "poster": "media/bird-dog/bird-dog-poster.webp"
+      }
     },
     {
       "id": "dumbbell-bench-press",
@@ -1077,8 +1117,13 @@
         "Pull toward the hip rather than the armpit.",
         "Keep both shoulders level instead of twisting to lift the weight."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-one-arm-row/dumbbell-one-arm-row.mp4",
+        "webp": "media/dumbbell-one-arm-row/dumbbell-one-arm-row.webp",
+        "poster": "media/dumbbell-one-arm-row/dumbbell-one-arm-row-poster.webp"
+      }
     },
     {
       "id": "pull-up",
@@ -1527,8 +1572,13 @@
         "At the top your shins should be close to vertical.",
         "Put a thick pad between the bar and your hips."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-hip-thrust/barbell-hip-thrust.mp4",
+        "webp": "media/barbell-hip-thrust/barbell-hip-thrust.webp",
+        "poster": "media/barbell-hip-thrust/barbell-hip-thrust-poster.webp"
+      }
     },
     {
       "id": "barbell-good-morning",

@@ -11,9 +11,3 @@ export const repoUrl = repo
 
 /** Set to true after the first npm release. Shows the install command on the home page. */
 export const npmPublished = false
-
-/** Opens the request form with the exercise already filled in. */
-export function requestSoonerUrl(name: string, equipment: string) {
-  const fields = new URLSearchParams({ title: `Exercise request: ${name}`, exercise: name, equipment })
-  return `${requestUrl}&${fields}`
-}

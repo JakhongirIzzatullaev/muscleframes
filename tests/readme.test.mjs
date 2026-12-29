@@ -16,6 +16,13 @@ test('counts and links only ready exercises', () => {
   assert.equal(text.match(/href="media\/x\.mp4"/g).length, 1 + FEATURED.includes(first.id))
 })
 
+test('drops the count of missing animations once all are ready', () => {
+  const media = { mp4: 'media/x.mp4', webp: 'media/x.webp', poster: 'media/x-poster.webp' }
+  const text = renderReadme(read('../README.md'), exercises.map((e) => ({ ...e, status: 'ready', media })), labels)
+  assert.match(text, new RegExp(`\\*\\*${exercises.length} exercises, all animated\\.`))
+  assert.doesNotMatch(text, /Coming soon|animations are ready/)
+})
+
 test('featured ids exist', () => {
   for (const id of FEATURED) assert.ok(exercises.some((e) => e.id === id), id)
 })

@@ -51,7 +51,9 @@ export function renderReadme(text, exercises, labels) {
         .map((e) => `<a href="${e.media.mp4}"><img src="${gridFile(e.id)}" width="24%" alt="${e.name}"></a>`),
       '</p>',
     ].join('\n'),
-    status: `**${ready.length} of ${exercises.length} animations are ready.** The data covers all ${exercises.length} exercises.`,
+    status: planned.length
+      ? `**${ready.length} of ${exercises.length} animations are ready.** The data covers all ${exercises.length} exercises.`
+      : `**${exercises.length} exercises, all animated.**`,
     code: snippetsFor(example)
       .map(({ name, lang, setup, code }) => `### ${name}\n\n${setup}\n\n\`\`\`${lang}\n${code}\n\`\`\``)
       .join('\n\n'),
