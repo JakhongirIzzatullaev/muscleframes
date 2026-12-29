@@ -12,11 +12,11 @@
   "scripts": {
     "validate": "node scripts/validate.mjs && node scripts/readme.mjs --check",
     "readme": "node scripts/readme.mjs",
-    "make-webp": "node scripts/make-webp.mjs",
-    "add-media": "node scripts/add-media.mjs",
+    "add-clip": "node scripts/add-clip.mjs",
+    "remove-clip": "node scripts/remove-clip.mjs",
     "test": "node --test tests/*.test.mjs && npm test -w muscleframes",
     "build:package": "npm run build -w muscleframes",
-    "dev": "npm run dev -w site",
+    "dev": "npm run dev -w site --",
     "build:site": "npm run build -w site"
   },
   "devDependencies": {

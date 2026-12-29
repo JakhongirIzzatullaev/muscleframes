@@ -1,10 +1,10 @@
-// npm run add-media -- <folder> [--replace]
-// Publishes finished files: checks them, moves copies to media/<id>/ and sets the status to "ready".
+// Publishes converted files: checks them, copies them to media/<id>/ and sets the status to "ready".
+// Used by add-clip.mjs.
 // Nothing in the repository changes unless every check passes.
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import { basename, join, resolve } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkMedia, mediaFiles } from './media-check.mjs'
+import { checkMedia, mediaFiles, mediaPaths } from './media-check.mjs'
 import { renderReadme } from './readme.mjs'
 import { validate } from './validate.mjs'
 
@@ -17,15 +17,9 @@ export class MediaError extends Error {
   }
 }
 
-/** Edits only the status lines, so the rest of the file keeps its formatting. */
-function markReady(text, ids) {
-  for (const id of ids) {
-    const start = text.indexOf(`"id": "${id}"`)
-    const status = text.indexOf('"status": "', start)
-    if (start < 0 || status < 0) throw new Error(`cannot find the status of ${id} in exercises.json`)
-    text = text.slice(0, status) + text.slice(status).replace(/"status": "\w+"/, '"status": "ready"')
-  }
-  return text
+function markReady(data, ids) {
+  const exercises = data.exercises.map((e) => (ids.has(e.id) ? { ...e, status: 'ready', media: mediaPaths(e.id) } : e))
+  return `${JSON.stringify({ ...data, exercises }, null, 2)}\n`
 }
 
 export function addMedia(folder, { root = ROOT, replace = false } = {}) {
@@ -63,7 +57,7 @@ export function addMedia(folder, { root = ROOT, replace = false } = {}) {
     }
     if (errors.length) throw new MediaError(errors)
 
-    const newData = markReady(oldData, ids)
+    const newData = markReady(data, ids)
     const parsed = JSON.parse(newData)
     const labels = JSON.parse(readFileSync(join(root, 'data/labels.json'), 'utf8'))
     const newReadme = renderReadme(oldReadme, parsed.exercises, labels)
@@ -95,24 +89,4 @@ export function addMedia(folder, { root = ROOT, replace = false } = {}) {
     rmSync(staging, { recursive: true, force: true })
   }
   return [...ids]
-}
-
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2)
-  const folders = args.filter((a) => a !== '--replace')
-  if (folders.length !== 1 || folders[0].startsWith('-')) {
-    console.error('Usage: npm run add-media -- <folder> [--replace]')
-    process.exit(2)
-  }
-  // npm changes the working directory; INIT_CWD is where the command was typed.
-  const folder = resolve(process.env.INIT_CWD ?? '.', folders[0])
-  try {
-    const ids = addMedia(folder, { replace: args.includes('--replace') })
-    console.log(ids.map((id) => `✓ ${id} is ready`).join('\n'))
-  } catch (error) {
-    const lines = error instanceof MediaError ? error.errors : [error.code === 'ENOENT' ? `cannot read ${basename(folder)}` : error.message]
-    console.error(lines.map((line) => `✗ ${line}`).join('\n'))
-    console.error('\nNothing was changed.')
-    process.exit(1)
-  }
 }

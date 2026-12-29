@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Ajv from 'ajv'
-import { MAX_TOTAL, checkMedia, mediaFiles } from './media-check.mjs'
+import { MAX_TOTAL, checkMedia, mediaFiles, mediaPaths } from './media-check.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const schema = JSON.parse(readFileSync(join(ROOT, 'schema/exercise.schema.json'), 'utf8'))
@@ -48,7 +48,7 @@ export function validate(data, mediaDir) {
     const dir = join(mediaDir, ex.id)
     const expected = mediaFiles(ex.id)
     for (const file of existsSync(dir) ? readdirSync(dir) : []) {
-      if (file !== '.gitkeep' && file !== '.DS_Store' && !expected.includes(file)) {
+      if (file !== '.DS_Store' && !expected.includes(file)) {
         errors.push(`${label}: unexpected file media/${ex.id}/${file}`)
       }
     }
@@ -57,6 +57,9 @@ export function validate(data, mediaDir) {
       if (existsSync(path)) total += statSync(path).size
     }
     if (ex.status === 'ready') {
+      for (const [format, path] of Object.entries(mediaPaths(ex.id))) {
+        if (ex.media[format] !== path) errors.push(`${label}: media.${format} must be "${path}"`)
+      }
       errors.push(...checkMedia(ex.id, (file) => join(dir, file), size).map((e) => `${label}: ${e}`))
     }
   })
@@ -76,6 +79,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error(`\n${errors.length} problem(s) found`)
     process.exit(1)
   }
-  const ready = data.exercises.filter((e) => e.status === 'ready').length
-  console.log(`✓ ${data.exercises.length} exercises valid, ${ready} ready`)
+  const ready = data.exercises.filter((e) => e.status === 'ready')
+  const bytes = ready.flatMap((e) => Object.values(e.media)).reduce((sum, path) => sum + statSync(join(ROOT, path)).size, 0)
+  console.log(`✓ ${data.exercises.length} exercises valid, ${ready.length} ready, media ${(bytes / 1024 / 1024).toFixed(1)} MB`)
 }

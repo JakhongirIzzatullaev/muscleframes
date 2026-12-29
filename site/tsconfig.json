@@ -9,6 +9,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
+    "allowJs": true,
     "paths": { "muscleframes": ["../packages/muscleframes/src/index.ts"] }
   },
   "include": ["src"]

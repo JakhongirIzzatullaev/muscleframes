@@ -11,10 +11,12 @@ const equipment = ref<Equipment | 'none' | ''>('')
 <script setup lang="ts">
 import { exercises, filterExercises, muscleIds } from 'muscleframes'
 import { computed, onMounted } from 'vue'
-import { customStyleUrl, npmPublished, repoUrl, requestSoonerUrl, requestUrl } from './config'
+import { featuredOf } from '../../scripts/featured.mjs'
+import { customStyleUrl, npmPublished, repoUrl, requestUrl } from './config'
 import ExerciseCard from './ExerciseCard.vue'
-import HeroClip from './HeroClip.vue'
-import { equipmentLabel, equipmentText, muscleLabel } from './labels'
+import { equipmentLabel, muscleLabel } from './labels'
+import LoopVideo from './LoopVideo.vue'
+import { reducedMotion } from './media-query'
 import SelectMenu from './SelectMenu.vue'
 import { useCopy } from './useCopy'
 
@@ -32,7 +34,11 @@ const equipmentOptions = [
 ]
 
 const allReady = exercises.filter((e) => e.status === 'ready')
-const featured = allReady[0]
+const featured = featuredOf(exercises)[0]
+
+const readyText = allReady.length === exercises.length
+  ? `${exercises.length} exercises, all animated.`
+  : `${allReady.length} of ${exercises.length} animations are ready.`
 
 const words = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
@@ -44,10 +50,8 @@ const results = computed(() => {
   }).filter((e) => {
     const text = words([e.name, ...e.aliases].join(' '))
     return terms.every((term) => text.includes(term))
-  })
+  }).sort((a, b) => Number(b.status === 'ready') - Number(a.status === 'ready'))
 })
-const ready = computed(() => results.value.filter((e) => e.status === 'ready'))
-const planned = computed(() => results.value.filter((e) => e.status !== 'ready'))
 const filtered = computed(() => Boolean(query.value || muscle.value || equipment.value))
 
 function reset() {
@@ -64,8 +68,8 @@ onMounted(() => (document.title = 'MuscleFrames'))
     <div>
       <h1>Exercise animations for fitness apps</h1>
       <p>
-        A free set of {{ exercises.length }} exercises with highlighted muscles, instructions and data.
-        {{ allReady.length }} of {{ exercises.length }} animations are ready. Free for commercial apps with credit.
+        Looping clips with highlighted muscles, plus instructions and data as JSON.
+        {{ readyText }} Free for commercial apps with credit.
       </p>
       <div class="actions">
         <a :href="repoUrl" class="button primary">Get it on GitHub</a>
@@ -74,7 +78,10 @@ onMounted(() => (document.title = 'MuscleFrames'))
         </button>
       </div>
     </div>
-    <HeroClip v-if="featured" :exercise="featured" />
+    <RouterLink v-if="featured" :to="`/exercise/${featured.id}`" class="hero-clip">
+      <LoopVideo :exercise="featured" :playing="!reducedMotion" />
+      <span>{{ featured.name }}</span>
+    </RouterLink>
   </section>
 
   <form class="filters" role="search" @submit.prevent>
@@ -91,29 +98,10 @@ onMounted(() => (document.title = 'MuscleFrames'))
     <button v-if="filtered" type="button" class="link" @click="reset">Clear filters</button>
   </p>
 
-  <section v-if="ready.length" aria-labelledby="ready-title">
-    <h2 id="ready-title">Ready to use</h2>
-    <ul class="grid">
-      <li v-for="exercise in ready" :key="exercise.id"><ExerciseCard :exercise="exercise" /></li>
-    </ul>
-  </section>
-
-  <section v-if="planned.length" class="next" aria-labelledby="next-title">
-    <h2 id="next-title">Coming next</h2>
-    <p>The data is already there, the animation is on its way. Missing one? <a :href="requestUrl">Request an exercise</a>.</p>
-    <ul>
-      <li v-for="exercise in planned" :key="exercise.id">
-        <div>
-          <RouterLink :to="`/exercise/${exercise.id}`">{{ exercise.name }}</RouterLink>
-          <span>{{ exercise.primary.map(muscleLabel).join(', ') }}</span>
-        </div>
-        <a
-          :href="requestSoonerUrl(exercise.name, equipmentText(exercise))"
-          :aria-label="`Request ${exercise.name} sooner`" class="sooner"
-        >Request sooner</a>
-      </li>
-    </ul>
-  </section>
+  <ul v-if="results.length" class="grid" aria-label="Exercises">
+    <li v-for="exercise in results" :key="exercise.id"><ExerciseCard :exercise="exercise" /></li>
+  </ul>
+  <p v-if="results.length" class="request">Missing one? <a :href="requestUrl">Request an exercise</a>.</p>
 
   <p v-if="!results.length" class="empty">
     No exercise matches these filters. <a :href="requestUrl">Request an exercise</a>

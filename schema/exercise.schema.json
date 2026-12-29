@@ -5,6 +5,9 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "name", "batch", "equipment", "primary", "secondary", "camera", "motion", "sides", "aliases", "instructions", "tips", "status", "reviewed"],
+  "if": { "properties": { "status": { "const": "ready" } } },
+  "then": { "required": ["media"] },
+  "else": { "not": { "required": ["media"] } },
   "definitions": {
     "text": { "type": "string", "minLength": 1, "pattern": "^\\S(.*\\S)?$" }
   },
@@ -26,7 +29,18 @@
     "aliases": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
     "instructions": { "type": "array", "minItems": 3, "maxItems": 5, "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
     "tips": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
-    "status": { "description": "ready means all three media files are published.", "enum": ["planned", "ready"] },
+    "status": { "description": "ready means the animation is published; planned means it is coming soon.", "enum": ["planned", "ready"] },
+    "media": {
+      "description": "Paths from the repository root. Present only when the status is ready.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mp4", "webp", "poster"],
+      "properties": {
+        "mp4": { "$ref": "#/definitions/text" },
+        "webp": { "$ref": "#/definitions/text" },
+        "poster": { "$ref": "#/definitions/text" }
+      }
+    },
     "reviewed": { "description": "true once a person has checked the texts against the finished animation.", "type": "boolean" }
   }
 }

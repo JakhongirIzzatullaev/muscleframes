@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ATTRIBUTION, getExercise, mediaUrl } from 'muscleframes'
 import { computed, ref, watch } from 'vue'
-import { isCustomBase, mediaBase, quickStartUrl } from './config'
+import { mediaBase } from './config'
 import ExerciseMedia from './ExerciseMedia.vue'
 import { equipmentText, muscleLabel } from './labels'
-import { snippetsFor } from './snippets'
+import { snippetsFor } from '../../scripts/snippets.mjs'
 import { useCopy } from './useCopy'
 
 const props = defineProps<{ id: string }>()
@@ -15,26 +15,14 @@ const { state: codeState, copy: copyCode, label: codeLabel } = useCopy()
 const { copy: copyCredit, label: creditLabel } = useCopy()
 
 const downloads = computed(() =>
-  (['mp4', 'webp'] as const).flatMap((format) => {
+  (['mp4', 'webp', 'poster'] as const).flatMap((format) => {
     const url = mediaUrl(props.id, format, { mediaBase })
-    return url ? [{ url, name: `${props.id}.${format}`, label: `Download ${format === 'mp4' ? 'MP4' : 'WebP'}` }] : []
+    return url ? [{ url, label: { mp4: 'MP4', webp: 'WebP', poster: 'Poster' }[format] }] : []
   }),
 )
 
-// Browsers ignore the download attribute for files from another site, so fetch the file first.
-async function download(url: string, name: string) {
-  try {
-    const response = await fetch(url)
-    if (!response.ok) throw new Error(String(response.status))
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(await response.blob())
-    link.download = name
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
-  } catch {
-    window.location.assign(url)
-  }
-}
+/** Splits a sentence at `backticks`; every second part is code. */
+const parts = (text: string) => text.split('`')
 
 watch(selected, () => (codeState.value = 'idle'))
 watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFrames`), { immediate: true })
@@ -49,9 +37,9 @@ watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFram
       <template v-if="downloads.length">
         <div class="actions">
           <a
-            v-for="file in downloads" :key="file.name" :href="file.url" :download="file.name"
-            class="button primary" @click.prevent="download(file.url, file.name)"
-          >{{ file.label }}</a>
+            v-for="(file, index) in downloads" :key="file.url" :href="file.url" download
+            class="button" :class="{ primary: index === 0 }"
+          >{{ index === 0 ? 'Download MP4' : file.label }}</a>
         </div>
         <p class="license">
           <span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: free for commercial use with credit.</span>
@@ -83,11 +71,7 @@ watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFram
 
     <section class="code">
       <h2>Use it in your app</h2>
-      <p v-if="exercise.status === 'planned'" class="note">This animation is not published yet. The code will work once it is ready.</p>
-      <p v-if="!isCustomBase" class="note">
-        This code loads the clip from jsDelivr, which is fine for a test or a demo. For production,
-        <a :href="quickStartUrl">download the files</a> and put them in your app or on your own hosting.
-      </p>
+      <p v-if="exercise.status === 'planned'" class="note">This animation is coming soon. The code will work once it is published.</p>
       <div class="code-bar">
         <div class="tabs" role="group" aria-label="Platform">
           <button
@@ -97,6 +81,11 @@ watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFram
         </div>
         <button type="button" class="button primary copy" aria-live="polite" @click="copyCode(snippets[selected]!.code)">{{ codeLabel('Copy code') }}</button>
       </div>
+      <p class="note setup">
+        <template v-for="(part, index) in parts(snippets[selected]!.setup)" :key="index">
+          <code v-if="index % 2">{{ part }}</code><template v-else>{{ part }}</template>
+        </template>
+      </p>
       <pre tabindex="0"><code>{{ snippets[selected]?.code }}</code></pre>
     </section>
   </article>

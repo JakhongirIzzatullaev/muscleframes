@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { Exercise } from 'muscleframes'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import ComingSoon from './ComingSoon.vue'
 import { equipmentText, muscleLabel } from './labels'
-import LoopImage from './LoopImage.vue'
+import LoopVideo from './LoopVideo.vue'
 import { canHover, reducedMotion } from './media-query'
 
 defineProps<{ exercise: Exercise }>()
@@ -30,9 +31,10 @@ onBeforeUnmount(() => observer?.disconnect())
     @focusin="focused = true" @focusout="focused = false"
   >
     <RouterLink :to="`/exercise/${exercise.id}`">
-      <LoopImage :exercise="exercise" :playing="playing" />
+      <LoopVideo v-if="exercise.status === 'ready'" :exercise="exercise" :playing="playing" />
+      <div v-else class="loop"><ComingSoon /></div>
       <div class="card-text">
-        <h3>{{ exercise.name }}</h3>
+        <h2>{{ exercise.name }}</h2>
         <p class="muscles">{{ exercise.primary.map(muscleLabel).join(', ') }}</p>
         <p>{{ equipmentText(exercise) }}</p>
       </div>
