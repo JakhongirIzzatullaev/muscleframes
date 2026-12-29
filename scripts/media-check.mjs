@@ -12,6 +12,12 @@ const MAX_DRIFT = 0.1
 
 export const mediaFiles = (id) => [`${id}.mp4`, `${id}.webp`, `${id}-poster.webp`]
 
+/** The media field of a ready exercise in data/exercises.json. */
+export function mediaPaths(id) {
+  const [mp4, webp, poster] = mediaFiles(id).map((file) => `media/${id}/${file}`)
+  return { mp4, webp, poster }
+}
+
 /** Checks the three files of one exercise. pathOf maps a file name to its path. */
 export function checkMedia(id, pathOf, { width, height }) {
   const errors = []

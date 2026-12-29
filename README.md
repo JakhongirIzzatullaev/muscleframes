@@ -1,239 +1,253 @@
 # MuscleFrames
 
-A free set of 40 exercise animations for people who build fitness apps. Each exercise comes as a looping 720x720 clip with the working muscles highlighted, plus structured data: muscles, equipment, instructions, tips and aliases.
+Free looping exercise animations with highlighted muscles, ready to drop into a fitness app.
+
+<!-- grid:start -->
+<p align="center">
+<a href="media/barbell-back-squat/barbell-back-squat.mp4"><img src="docs/grid/barbell-back-squat.webp" width="24%" alt="Barbell Back Squat"></a>
+<a href="media/push-up/push-up.mp4"><img src="docs/grid/push-up.webp" width="24%" alt="Push-Up"></a>
+<a href="media/dumbbell-lateral-raise/dumbbell-lateral-raise.mp4"><img src="docs/grid/dumbbell-lateral-raise.webp" width="24%" alt="Dumbbell Lateral Raise"></a>
+<a href="media/barbell-deadlift/barbell-deadlift.mp4"><img src="docs/grid/barbell-deadlift.webp" width="24%" alt="Barbell Deadlift"></a>
+<a href="media/dumbbell-bench-press/dumbbell-bench-press.mp4"><img src="docs/grid/dumbbell-bench-press.webp" width="24%" alt="Dumbbell Bench Press"></a>
+<a href="media/barbell-bent-over-row/barbell-bent-over-row.mp4"><img src="docs/grid/barbell-bent-over-row.webp" width="24%" alt="Barbell Bent-Over Row"></a>
+<a href="media/dumbbell-reverse-lunge/dumbbell-reverse-lunge.mp4"><img src="docs/grid/dumbbell-reverse-lunge.webp" width="24%" alt="Dumbbell Reverse Lunge"></a>
+<a href="media/dumbbell-shoulder-press/dumbbell-shoulder-press.mp4"><img src="docs/grid/dumbbell-shoulder-press.webp" width="24%" alt="Dumbbell Shoulder Press"></a>
+</p>
+<!-- grid:end -->
 
 <!-- status:start -->
-**0 of 40 animations are ready.**
+**25 of 40 animations are ready.** The data covers all 40 exercises.
 <!-- status:end -->
 
-[Request an exercise](https://github.com/JakhongirIzzatullaev/muscleframes/issues/new?template=request-exercise.yml) or [order a custom style](https://github.com/JakhongirIzzatullaev/muscleframes/issues/new?template=custom-style.yml) for your app.
+[Quick start](#quick-start) · [Code examples](#code-examples) · [All exercises](#exercises) · [Data format](#data-format) · [License](#license)
 
-The exercise data is complete and usable now. Animations are added in batches; an exercise gets the status `ready` once all of its files are in this repository.
-
-## What you get
-
-| File | Use |
-| --- | --- |
-| `media/<id>/<id>.mp4` | Looping video, smallest download |
-| `media/<id>/<id>.webp` | Animated image, no video player needed |
-| `media/<id>/<id>-poster.webp` | Still frame for lists and loading states |
-| `data/exercises.json` | All exercise data in one file |
+- Seamless loops, 720x720, 30 fps, dark background (`#0D0F11`)
+- Each animation as MP4, animated WebP and a still poster
+- JSON with muscles, equipment, instructions, tips and aliases
+- Free for commercial apps with a [credit line](#license)
 
 ## Quick start
 
-For production, download the clips and ship them with your app or serve them from your own hosting. Your app then works offline or depends only on servers you control.
+1. Get the files:
 
-### 1. Download the clips
+   ```sh
+   git clone --depth 1 https://github.com/JakhongirIzzatullaev/muscleframes.git
+   ```
 
-Get the source archive from the [releases page](https://github.com/JakhongirIzzatullaev/muscleframes/releases) and copy the files you need from `media/<id>/`. Exercises marked Ready in the [table below](#exercises) have files.
+2. Copy an animation into your app. For a web project with a `public` folder:
 
-The examples use `bodyweight-squat`. Keep the [credit line](#license) somewhere in your app.
+   ```sh
+   mkdir -p my-app/public/exercises
+   cp muscleframes/media/push-up/* my-app/public/exercises/
+   ```
 
-### 2. Add them to your app
+   To take every animation, copy `muscleframes/media/*/*` instead.
 
-#### React Native
+3. Paste the code for your platform from the examples below.
 
-Put the files in `assets/exercises/` and show the animated WebP with [expo-image](https://docs.expo.dev/versions/latest/sdk/image/):
+| File | Use it for |
+| --- | --- |
+| `<id>.mp4` | Web and native video players. Several times smaller than the WebP. |
+| `<id>.webp` | Image components. No video player needed. |
+| `<id>-poster.webp` | First frame, for lists and loading states. |
 
-```tsx
-import { Image } from 'expo-image'
+To browse, search and filter everything on your computer, start the viewer (Node.js 22.12 or newer):
 
-export function ExerciseAnimation() {
+```sh
+cd muscleframes
+npm install
+npm run dev
+```
+
+## Code examples
+
+<!-- code:start -->
+### HTML
+
+Put the files in `exercises/` next to your page.
+
+```html
+<video
+  src="exercises/push-up.mp4"
+  poster="exercises/push-up-poster.webp"
+  width="360" height="360"
+  autoplay loop muted playsinline
+  aria-label="Push-Up"
+></video>
+```
+
+### React
+
+Put the files in `public/exercises/`.
+
+```jsx
+export function PushUp() {
   return (
-    <Image
-      source={require('./assets/exercises/bodyweight-squat.webp')}
-      placeholder={require('./assets/exercises/bodyweight-squat-poster.webp')}
-      accessibilityLabel="Bodyweight Squat"
-      style={{ width: '100%', aspectRatio: 1 }}
+    <video
+      src="/exercises/push-up.mp4"
+      poster="/exercises/push-up-poster.webp"
+      width={360}
+      height={360}
+      autoPlay
+      loop
+      muted
+      playsInline
+      aria-label="Push-Up"
     />
   )
 }
 ```
 
-React Native needs a fixed path in every `require`, so for many exercises keep a map from exercise ID to file.
+### Vue
 
-#### Flutter
+Put the files in `public/exercises/`.
 
-Put the files in `assets/exercises/` and list the folder in `pubspec.yaml`:
-
-```yaml
-flutter:
-  assets:
-    - assets/exercises/
+```vue
+<template>
+  <video
+    src="/exercises/push-up.mp4"
+    poster="/exercises/push-up-poster.webp"
+    width="360" height="360"
+    autoplay loop muted playsinline
+    aria-label="Push-Up"
+  />
+</template>
 ```
 
-`Image.asset` plays animated WebP without extra packages:
+### React Native
+
+Put the files in `assets/exercises/` and run `npx expo install expo-image`.
+
+```jsx
+import { Image } from 'expo-image'
+
+export function PushUp() {
+  return (
+    <Image
+      source={require('./assets/exercises/push-up.webp')}
+      placeholder={require('./assets/exercises/push-up-poster.webp')}
+      style={{ width: '100%', aspectRatio: 1 }}
+      accessibilityLabel="Push-Up"
+    />
+  )
+}
+```
+
+### Flutter
+
+Put the files in `assets/exercises/` and add `- assets/exercises/` under `flutter: assets:` in `pubspec.yaml`.
 
 ```dart
 Image.asset(
-  'assets/exercises/bodyweight-squat.webp',
-  semanticLabel: 'Bodyweight Squat',
+  'assets/exercises/push-up.webp',
+  semanticLabel: 'Push-Up',
 )
 ```
+<!-- code:end -->
 
-#### Web
-
-Put the files in the public folder of your site:
-
-```html
-<video
-  src="/exercises/bodyweight-squat.mp4"
-  poster="/exercises/bodyweight-squat-poster.webp"
-  width="720" height="720"
-  autoplay loop muted playsinline
-  aria-label="Bodyweight Squat"
-></video>
-```
-
-### Or load them from your own hosting
-
-This keeps the app download small.
-
-1. Upload the `media/` folder of a release. Keep the layout `<id>/<id>.mp4`, `<id>/<id>.webp`, `<id>/<id>-poster.webp`.
-2. Serve `.mp4` as `video/mp4` and `.webp` as `image/webp`. For video, make sure the server supports range requests; Safari needs them.
-3. Build the URLs yourself or pass the folder address to `mediaUrl` from the [npm package](#exercise-data) as `mediaBase`:
-
-```ts
-import { mediaUrl } from 'muscleframes'
-
-const mediaBase = 'https://cdn.example.com/muscleframes'
-mediaUrl('bodyweight-squat', 'webp', { mediaBase })
-// https://cdn.example.com/muscleframes/bodyweight-squat/bodyweight-squat.webp
-```
-
-Use files from the same release as your package version.
-
-### Try it without downloading
-
-For a quick test or a demo you can load a clip from jsDelivr. **Do not use these URLs in production:** jsDelivr is a free public service, not a video host for your app, and we do not control it.
-
-```
-https://cdn.jsdelivr.net/gh/JakhongirIzzatullaev/muscleframes@v0.1.0/media/bodyweight-squat/bodyweight-squat.webp
-```
-
-`mediaUrl` returns jsDelivr URLs when you do not pass `mediaBase`. They work once the release is tagged and the exercise is Ready.
-
-## Exercise data
-
-`data/exercises.json` holds the muscles, equipment and texts. You can bundle the file with any app; in Flutter, add it to your assets and read it with `jsonDecode`.
-
-For JavaScript and TypeScript there is a small typed package with no dependencies. It contains the data, not the clips. It is not on npm yet; the command below will work after the first release.
-
-```sh
-npm install muscleframes
-```
-
-```ts
-import { filterExercises, getExercise, mediaUrl } from 'muscleframes'
-
-const squat = getExercise('bodyweight-squat')
-const chestWithDumbbells = filterExercises({ muscle: 'chest', equipment: 'dumbbells' })
-const bodyweight = filterExercises({ equipment: 'none' })
-const url = mediaUrl('bodyweight-squat', 'mp4', {
-  mediaBase: 'https://cdn.example.com/muscleframes',
-}) // null until the animation is ready
-```
+For many exercises, build the web path from the exercise ID. React Native needs a fixed path in every `require`, so keep a map from ID to file there.
 
 ## Exercises
 
+Main muscles are in bold. Select a preview to open the video.
+
 <!-- exercises:start -->
-| Exercise | ID | Equipment | Primary muscles | Animation |
-| --- | --- | --- | --- | --- |
-| Dumbbell Biceps Curl | `dumbbell-biceps-curl` | Dumbbells | Biceps | Planned |
-| Dumbbell Squat | `dumbbell-squat` | Dumbbells | Quads, Glutes | Planned |
-| Dumbbell Lateral Raise | `dumbbell-lateral-raise` | Dumbbells | Side delts | Planned |
-| Dumbbell Hammer Curl | `dumbbell-hammer-curl` | Dumbbells | Biceps, Forearms | Planned |
-| Dumbbell Romanian Deadlift | `dumbbell-romanian-deadlift` | Dumbbells | Hamstrings, Glutes | Planned |
-| Dumbbell Bent-Over Row | `dumbbell-bent-over-row` | Dumbbells | Lats, Rhomboids | Planned |
-| Dumbbell Reverse Lunge | `dumbbell-reverse-lunge` | Dumbbells | Quads, Glutes | Planned |
-| Dumbbell Shrug | `dumbbell-shrug` | Dumbbells | Traps | Planned |
-| Bodyweight Squat | `bodyweight-squat` | Bodyweight | Quads, Glutes | Planned |
-| Standing Calf Raise | `standing-calf-raise` | Bodyweight | Calves | Planned |
-| Dumbbell Front Raise | `dumbbell-front-raise` | Dumbbells | Front delts | Planned |
-| Dumbbell Reverse Fly | `dumbbell-reverse-fly` | Dumbbells | Rear delts | Planned |
-| Push-Up | `push-up` | Bodyweight | Chest, Triceps | Planned |
-| Forward Lunge | `forward-lunge` | Bodyweight | Quads, Glutes | Planned |
-| Glute Bridge | `glute-bridge` | Bodyweight | Glutes | Planned |
-| Forearm Plank | `plank` | Bodyweight | Abs | Planned |
-| Side Plank | `side-plank` | Bodyweight | Obliques | Planned |
-| Crunch | `crunch` | Bodyweight | Abs | Planned |
-| Bicycle Crunch | `bicycle-crunch` | Bodyweight | Abs, Obliques | Planned |
-| Lying Leg Raise | `lying-leg-raise` | Bodyweight | Abs | Planned |
-| Mountain Climber | `mountain-climber` | Bodyweight | Abs | Planned |
-| Superman | `superman` | Bodyweight | Spinal erectors | Planned |
-| Bird Dog | `bird-dog` | Bodyweight | Spinal erectors, Glutes | Planned |
-| Dumbbell Bench Press | `dumbbell-bench-press` | Dumbbells, Bench | Chest | Planned |
-| Dumbbell Fly | `dumbbell-fly` | Dumbbells, Bench | Chest | Planned |
-| Dumbbell Shoulder Press | `dumbbell-shoulder-press` | Dumbbells | Front delts, Side delts | Planned |
-| Dumbbell Overhead Triceps Extension | `dumbbell-overhead-triceps-extension` | Dumbbells | Triceps | Planned |
-| Dumbbell One-Arm Row | `dumbbell-one-arm-row` | Dumbbells, Bench | Lats | Planned |
-| Pull-Up | `pull-up` | Pull-up bar | Lats | Planned |
-| Bench Dip | `bench-dip` | Bench | Triceps | Planned |
-| Barbell Back Squat | `barbell-back-squat` | Barbell | Quads, Glutes | Planned |
-| Barbell Front Squat | `barbell-front-squat` | Barbell | Quads | Planned |
-| Barbell Deadlift | `barbell-deadlift` | Barbell | Glutes, Hamstrings, Spinal erectors | Planned |
-| Barbell Romanian Deadlift | `barbell-romanian-deadlift` | Barbell | Hamstrings, Glutes | Planned |
-| Barbell Bent-Over Row | `barbell-bent-over-row` | Barbell | Lats, Rhomboids | Planned |
-| Barbell Bench Press | `barbell-bench-press` | Barbell, Bench | Chest | Planned |
-| Barbell Overhead Press | `barbell-overhead-press` | Barbell | Front delts, Side delts | Planned |
-| Barbell Curl | `barbell-curl` | Barbell | Biceps | Planned |
-| Barbell Hip Thrust | `barbell-hip-thrust` | Barbell, Bench | Glutes | Planned |
-| Barbell Good Morning | `barbell-good-morning` | Barbell | Hamstrings, Spinal erectors | Planned |
+| Preview | Exercise | Muscles | Equipment |
+| --- | --- | --- | --- |
+| <a href="media/dumbbell-biceps-curl/dumbbell-biceps-curl.mp4"><img src="media/dumbbell-biceps-curl/dumbbell-biceps-curl-poster.webp" width="96" height="96" alt="Dumbbell Biceps Curl"></a> | **Dumbbell Biceps Curl**<br>`dumbbell-biceps-curl` | **Biceps**<br>Forearms | Dumbbells |
+| <a href="media/dumbbell-squat/dumbbell-squat.mp4"><img src="media/dumbbell-squat/dumbbell-squat-poster.webp" width="96" height="96" alt="Dumbbell Squat"></a> | **Dumbbell Squat**<br>`dumbbell-squat` | **Quads, Glutes**<br>Adductors, Hamstrings, Spinal erectors | Dumbbells |
+| <a href="media/dumbbell-lateral-raise/dumbbell-lateral-raise.mp4"><img src="media/dumbbell-lateral-raise/dumbbell-lateral-raise-poster.webp" width="96" height="96" alt="Dumbbell Lateral Raise"></a> | **Dumbbell Lateral Raise**<br>`dumbbell-lateral-raise` | **Side delts**<br>Front delts, Traps | Dumbbells |
+| <a href="media/dumbbell-hammer-curl/dumbbell-hammer-curl.mp4"><img src="media/dumbbell-hammer-curl/dumbbell-hammer-curl-poster.webp" width="96" height="96" alt="Dumbbell Hammer Curl"></a> | **Dumbbell Hammer Curl**<br>`dumbbell-hammer-curl` | **Biceps, Forearms** | Dumbbells |
+| <a href="media/dumbbell-romanian-deadlift/dumbbell-romanian-deadlift.mp4"><img src="media/dumbbell-romanian-deadlift/dumbbell-romanian-deadlift-poster.webp" width="96" height="96" alt="Dumbbell Romanian Deadlift"></a> | **Dumbbell Romanian Deadlift**<br>`dumbbell-romanian-deadlift` | **Hamstrings, Glutes**<br>Spinal erectors, Forearms | Dumbbells |
+| <a href="media/dumbbell-bent-over-row/dumbbell-bent-over-row.mp4"><img src="media/dumbbell-bent-over-row/dumbbell-bent-over-row-poster.webp" width="96" height="96" alt="Dumbbell Bent-Over Row"></a> | **Dumbbell Bent-Over Row**<br>`dumbbell-bent-over-row` | **Lats, Rhomboids**<br>Traps, Rear delts, Biceps, Spinal erectors | Dumbbells |
+| <a href="media/dumbbell-reverse-lunge/dumbbell-reverse-lunge.mp4"><img src="media/dumbbell-reverse-lunge/dumbbell-reverse-lunge-poster.webp" width="96" height="96" alt="Dumbbell Reverse Lunge"></a> | **Dumbbell Reverse Lunge**<br>`dumbbell-reverse-lunge` | **Quads, Glutes**<br>Hamstrings, Adductors, Glute medius | Dumbbells |
+| <a href="media/dumbbell-shrug/dumbbell-shrug.mp4"><img src="media/dumbbell-shrug/dumbbell-shrug-poster.webp" width="96" height="96" alt="Dumbbell Shrug"></a> | **Dumbbell Shrug**<br>`dumbbell-shrug` | **Traps**<br>Forearms | Dumbbells |
+| <a href="media/bodyweight-squat/bodyweight-squat.mp4"><img src="media/bodyweight-squat/bodyweight-squat-poster.webp" width="96" height="96" alt="Bodyweight Squat"></a> | **Bodyweight Squat**<br>`bodyweight-squat` | **Quads, Glutes**<br>Adductors, Hamstrings | Bodyweight |
+| <a href="media/standing-calf-raise/standing-calf-raise.mp4"><img src="media/standing-calf-raise/standing-calf-raise-poster.webp" width="96" height="96" alt="Standing Calf Raise"></a> | **Standing Calf Raise**<br>`standing-calf-raise` | **Calves** | Bodyweight |
+| <a href="media/dumbbell-reverse-fly/dumbbell-reverse-fly.mp4"><img src="media/dumbbell-reverse-fly/dumbbell-reverse-fly-poster.webp" width="96" height="96" alt="Dumbbell Reverse Fly"></a> | **Dumbbell Reverse Fly**<br>`dumbbell-reverse-fly` | **Rear delts**<br>Rhomboids, Traps, Rotator cuff | Dumbbells |
+| <a href="media/push-up/push-up.mp4"><img src="media/push-up/push-up-poster.webp" width="96" height="96" alt="Push-Up"></a> | **Push-Up**<br>`push-up` | **Chest, Triceps**<br>Front delts, Serratus, Abs | Bodyweight |
+| <a href="media/glute-bridge/glute-bridge.mp4"><img src="media/glute-bridge/glute-bridge-poster.webp" width="96" height="96" alt="Glute Bridge"></a> | **Glute Bridge**<br>`glute-bridge` | **Glutes**<br>Hamstrings, Spinal erectors | Bodyweight |
+| <a href="media/plank/plank.mp4"><img src="media/plank/plank-poster.webp" width="96" height="96" alt="Forearm Plank"></a> | **Forearm Plank**<br>`plank` | **Abs**<br>Obliques, Serratus, Glutes, Quads | Bodyweight |
+| <a href="media/crunch/crunch.mp4"><img src="media/crunch/crunch-poster.webp" width="96" height="96" alt="Crunch"></a> | **Crunch**<br>`crunch` | **Abs**<br>Obliques | Bodyweight |
+| <a href="media/dumbbell-bench-press/dumbbell-bench-press.mp4"><img src="media/dumbbell-bench-press/dumbbell-bench-press-poster.webp" width="96" height="96" alt="Dumbbell Bench Press"></a> | **Dumbbell Bench Press**<br>`dumbbell-bench-press` | **Chest**<br>Triceps, Front delts | Dumbbells, Bench |
+| <a href="media/dumbbell-shoulder-press/dumbbell-shoulder-press.mp4"><img src="media/dumbbell-shoulder-press/dumbbell-shoulder-press-poster.webp" width="96" height="96" alt="Dumbbell Shoulder Press"></a> | **Dumbbell Shoulder Press**<br>`dumbbell-shoulder-press` | **Front delts, Side delts**<br>Triceps, Traps, Serratus | Dumbbells |
+| <a href="media/bench-dip/bench-dip.mp4"><img src="media/bench-dip/bench-dip-poster.webp" width="96" height="96" alt="Bench Dip"></a> | **Bench Dip**<br>`bench-dip` | **Triceps**<br>Chest, Front delts | Bench |
+| <a href="media/barbell-back-squat/barbell-back-squat.mp4"><img src="media/barbell-back-squat/barbell-back-squat-poster.webp" width="96" height="96" alt="Barbell Back Squat"></a> | **Barbell Back Squat**<br>`barbell-back-squat` | **Quads, Glutes**<br>Adductors, Hamstrings, Spinal erectors | Barbell |
+| <a href="media/barbell-deadlift/barbell-deadlift.mp4"><img src="media/barbell-deadlift/barbell-deadlift-poster.webp" width="96" height="96" alt="Barbell Deadlift"></a> | **Barbell Deadlift**<br>`barbell-deadlift` | **Glutes, Hamstrings, Spinal erectors**<br>Quads, Traps, Lats, Forearms | Barbell |
+| <a href="media/barbell-romanian-deadlift/barbell-romanian-deadlift.mp4"><img src="media/barbell-romanian-deadlift/barbell-romanian-deadlift-poster.webp" width="96" height="96" alt="Barbell Romanian Deadlift"></a> | **Barbell Romanian Deadlift**<br>`barbell-romanian-deadlift` | **Hamstrings, Glutes**<br>Spinal erectors, Forearms | Barbell |
+| <a href="media/barbell-bent-over-row/barbell-bent-over-row.mp4"><img src="media/barbell-bent-over-row/barbell-bent-over-row-poster.webp" width="96" height="96" alt="Barbell Bent-Over Row"></a> | **Barbell Bent-Over Row**<br>`barbell-bent-over-row` | **Lats, Rhomboids**<br>Traps, Rear delts, Biceps, Spinal erectors | Barbell |
+| <a href="media/barbell-bench-press/barbell-bench-press.mp4"><img src="media/barbell-bench-press/barbell-bench-press-poster.webp" width="96" height="96" alt="Barbell Bench Press"></a> | **Barbell Bench Press**<br>`barbell-bench-press` | **Chest**<br>Triceps, Front delts | Barbell, Bench |
+| <a href="media/barbell-curl/barbell-curl.mp4"><img src="media/barbell-curl/barbell-curl-poster.webp" width="96" height="96" alt="Barbell Curl"></a> | **Barbell Curl**<br>`barbell-curl` | **Biceps**<br>Forearms | Barbell |
+| <a href="media/barbell-good-morning/barbell-good-morning.mp4"><img src="media/barbell-good-morning/barbell-good-morning-poster.webp" width="96" height="96" alt="Barbell Good Morning"></a> | **Barbell Good Morning**<br>`barbell-good-morning` | **Hamstrings, Spinal erectors**<br>Glutes, Adductors | Barbell |
+| Coming soon | **Dumbbell Front Raise**<br>`dumbbell-front-raise` | **Front delts**<br>Side delts, Chest, Serratus | Dumbbells |
+| Coming soon | **Forward Lunge**<br>`forward-lunge` | **Quads, Glutes**<br>Hamstrings, Adductors, Glute medius | Bodyweight |
+| Coming soon | **Side Plank**<br>`side-plank` | **Obliques**<br>Glute medius, Abs | Bodyweight |
+| Coming soon | **Bicycle Crunch**<br>`bicycle-crunch` | **Abs, Obliques** | Bodyweight |
+| Coming soon | **Lying Leg Raise**<br>`lying-leg-raise` | **Abs**<br>Obliques, Quads | Bodyweight |
+| Coming soon | **Mountain Climber**<br>`mountain-climber` | **Abs**<br>Obliques, Front delts, Quads | Bodyweight |
+| Coming soon | **Superman**<br>`superman` | **Spinal erectors**<br>Glutes, Hamstrings | Bodyweight |
+| Coming soon | **Bird Dog**<br>`bird-dog` | **Spinal erectors, Glutes**<br>Abs, Front delts | Bodyweight |
+| Coming soon | **Dumbbell Fly**<br>`dumbbell-fly` | **Chest**<br>Front delts | Dumbbells, Bench |
+| Coming soon | **Dumbbell Overhead Triceps Extension**<br>`dumbbell-overhead-triceps-extension` | **Triceps** | Dumbbells |
+| Coming soon | **Dumbbell One-Arm Row**<br>`dumbbell-one-arm-row` | **Lats**<br>Rhomboids, Traps, Rear delts, Biceps | Dumbbells, Bench |
+| Coming soon | **Pull-Up**<br>`pull-up` | **Lats**<br>Biceps, Rhomboids, Traps, Forearms | Pull-up bar |
+| Coming soon | **Barbell Front Squat**<br>`barbell-front-squat` | **Quads**<br>Glutes, Adductors, Spinal erectors, Abs | Barbell |
+| Coming soon | **Barbell Overhead Press**<br>`barbell-overhead-press` | **Front delts, Side delts**<br>Triceps, Traps, Serratus | Barbell |
+| Coming soon | **Barbell Hip Thrust**<br>`barbell-hip-thrust` | **Glutes**<br>Hamstrings, Quads, Adductors | Barbell, Bench |
 <!-- exercises:end -->
 
-## How it is made
-
-The figure and the animation are made in Blender. The clips are rendered as frames and exported to MP4 and WebP.
-
-Mistakes are possible. An exercise is marked `reviewed` only after a person has checked its text against the finished animation. That check is not a certification by a coach or a physiotherapist. The highlighted muscles are simplified and do not show measured muscle activity.
+Missing one? [Request an exercise](https://github.com/JakhongirIzzatullaev/muscleframes/issues/new?template=request-exercise.yml).
 
 ## Data format
 
-`data/exercises.json` follows [`schema/exercise.schema.json`](schema/exercise.schema.json). Muscle ids come from the `muscle_ids` list in the same file. An empty `equipment` array means bodyweight. `reviewed` turns `true` once a person has checked the texts against the finished animation.
+[`data/exercises.json`](data/exercises.json) holds every exercise in the `exercises` array:
 
-The texts describe how to perform a movement. They are general information, not medical or personal training advice.
-
-## Development
-
-Requires Node.js 22.12 or newer.
-
-```sh
-npm install
-npm run validate    # data, media and README checks
-npm test            # validator and package tests
-npm run dev         # exercise viewer
-npm run build:site  # static build in site/dist
-npm run readme      # refresh the status line and table in this file
+<!-- data:start -->
+```json
+{
+  "id": "push-up",
+  "name": "Push-Up",
+  "equipment": [],
+  "primary": ["chest", "triceps"],
+  "secondary": ["delts_front", "serratus", "abs"],
+  "aliases": ["Press-Up", "Pushup"],
+  "instructions": ["…"],
+  "tips": ["…"],
+  "status": "ready",
+  "media": {
+    "mp4": "media/push-up/push-up.mp4",
+    "webp": "media/push-up/push-up.webp",
+    "poster": "media/push-up/push-up-poster.webp"
+  },
+  "reviewed": false
+}
 ```
+<!-- data:end -->
 
-The viewer loads clips from jsDelivr by default. To use another address, set it at build time:
+- `equipment` is empty for bodyweight exercises.
+- `status` is `ready` or `planned`. Only ready exercises have `media`.
+- `reviewed` turns `true` once a person has checked the text against the animation.
+- Display names for muscles and equipment are in [`data/labels.json`](data/labels.json).
 
-```sh
-VITE_MEDIA_BASE=https://cdn.example.com/muscleframes npm run build:site
-```
+The remaining fields are described in the [JSON Schema](schema/exercise.schema.json). For TypeScript there is a typed package in [`packages/muscleframes`](packages/muscleframes); it is not on npm yet.
 
-### Adding animations
+The texts are general information, not medical or training advice. Highlighted muscles are simplified and do not show measured muscle activity.
 
-The WebP files are built from numbered PNG frames (720x720 or larger, square, 30 fps) with `img2webp` and `cwebp`. On macOS, `brew install webp` installs both.
+## Plans
 
-```sh
-npm run make-webp -- <frames folder> <id> <output folder>
-```
+- Finish the animations marked "Coming soon"
+- Check every text against its animation
+- Publish the npm package
+- Put the viewer online
 
-Put `<id>.mp4` in the same output folder, then publish:
-
-```sh
-npm run add-media -- <output folder>
-```
-
-The folder may hold files for several exercises. `add-media` checks names, that all three files exist, the 720x720 size and the duration (1 to 15 seconds, the same for MP4 and WebP). Then it copies the files to `media/<id>/`, sets the status to `ready` and updates this README. If any check fails, nothing changes. Add `--replace` to overwrite published files.
+Changes are listed in the [changelog](CHANGELOG.md). To help, read [CONTRIBUTING.md](CONTRIBUTING.md). If you need clips in the colors of your own app, [describe the style](https://github.com/JakhongirIzzatullaev/muscleframes/issues/new?template=custom-style.yml).
 
 ## License
 
 - Code: [MIT](LICENSE)
-- Exercise data and media (`data/`, `media/`): [CC BY 4.0](LICENSE-DATA)
+- Data and animations (`data/`, `media/`, `docs/`): [CC BY 4.0](LICENSE-DATA)
 
-You may use the data and animations in commercial apps, as long as you give credit. Copy this line into your About or Licenses screen:
+Commercial use is allowed with credit. Put this line in your About or Licenses screen:
 
 ```
 Exercise animations and data: MuscleFrames by Jakhongir Izzatullaev (https://github.com/JakhongirIzzatullaev/muscleframes), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).

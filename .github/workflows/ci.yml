@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Used by the test that converts a clip.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg webp
       - run: npm ci
       - run: npm run validate
       - run: npm test

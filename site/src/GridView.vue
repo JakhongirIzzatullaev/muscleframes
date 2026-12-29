@@ -13,8 +13,9 @@ import { exercises, filterExercises, muscleIds } from 'muscleframes'
 import { computed, onMounted } from 'vue'
 import { customStyleUrl, npmPublished, repoUrl, requestSoonerUrl, requestUrl } from './config'
 import ExerciseCard from './ExerciseCard.vue'
-import HeroClip from './HeroClip.vue'
 import { equipmentLabel, equipmentText, muscleLabel } from './labels'
+import LoopVideo from './LoopVideo.vue'
+import { reducedMotion } from './media-query'
 import SelectMenu from './SelectMenu.vue'
 import { useCopy } from './useCopy'
 
@@ -32,7 +33,7 @@ const equipmentOptions = [
 ]
 
 const allReady = exercises.filter((e) => e.status === 'ready')
-const featured = allReady[0]
+const featured = allReady.find((e) => e.id === 'barbell-back-squat') ?? allReady[0]
 
 const words = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
@@ -64,7 +65,7 @@ onMounted(() => (document.title = 'MuscleFrames'))
     <div>
       <h1>Exercise animations for fitness apps</h1>
       <p>
-        A free set of {{ exercises.length }} exercises with highlighted muscles, instructions and data.
+        Looping clips with highlighted muscles, plus instructions and data as JSON.
         {{ allReady.length }} of {{ exercises.length }} animations are ready. Free for commercial apps with credit.
       </p>
       <div class="actions">
@@ -74,7 +75,10 @@ onMounted(() => (document.title = 'MuscleFrames'))
         </button>
       </div>
     </div>
-    <HeroClip v-if="featured" :exercise="featured" />
+    <RouterLink v-if="featured" :to="`/exercise/${featured.id}`" class="hero-clip">
+      <LoopVideo :exercise="featured" :playing="!reducedMotion" />
+      <span>{{ featured.name }}</span>
+    </RouterLink>
   </section>
 
   <form class="filters" role="search" @submit.prevent>
@@ -100,7 +104,7 @@ onMounted(() => (document.title = 'MuscleFrames'))
 
   <section v-if="planned.length" class="next" aria-labelledby="next-title">
     <h2 id="next-title">Coming next</h2>
-    <p>The data is already there, the animation is on its way. Missing one? <a :href="requestUrl">Request an exercise</a>.</p>
+    <p>The data is already there, the animation is coming soon. Missing one? <a :href="requestUrl">Request an exercise</a>.</p>
     <ul>
       <li v-for="exercise in planned" :key="exercise.id">
         <div>

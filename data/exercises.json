@@ -37,7 +37,7 @@
     "shins"
   ],
   "highlight": {
-    "primary": 1.0,
+    "primary": 1,
     "secondary": 0.4
   },
   "exercises": [
@@ -71,8 +71,13 @@
         "Keep your upper arms still beside your ribs so the elbows act as the hinge.",
         "If your torso swings to start the rep, pick a lighter pair."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-biceps-curl/dumbbell-biceps-curl.mp4",
+        "webp": "media/dumbbell-biceps-curl/dumbbell-biceps-curl.webp",
+        "poster": "media/dumbbell-biceps-curl/dumbbell-biceps-curl-poster.webp"
+      }
     },
     {
       "id": "dumbbell-squat",
@@ -107,8 +112,13 @@
         "Let the knees travel in the same direction as the toes.",
         "Keep the dumbbells hanging straight down rather than drifting forward."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-squat/dumbbell-squat.mp4",
+        "webp": "media/dumbbell-squat/dumbbell-squat.webp",
+        "poster": "media/dumbbell-squat/dumbbell-squat-poster.webp"
+      }
     },
     {
       "id": "dumbbell-lateral-raise",
@@ -142,8 +152,13 @@
         "Think about reaching out toward the walls instead of lifting up.",
         "Keep your neck long and avoid shrugging as the arms rise."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-lateral-raise/dumbbell-lateral-raise.mp4",
+        "webp": "media/dumbbell-lateral-raise/dumbbell-lateral-raise.webp",
+        "poster": "media/dumbbell-lateral-raise/dumbbell-lateral-raise-poster.webp"
+      }
     },
     {
       "id": "dumbbell-hammer-curl",
@@ -173,8 +188,13 @@
       "tips": [
         "Hold the same palm-in grip from the first inch to the last."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-hammer-curl/dumbbell-hammer-curl.mp4",
+        "webp": "media/dumbbell-hammer-curl/dumbbell-hammer-curl.webp",
+        "poster": "media/dumbbell-hammer-curl/dumbbell-hammer-curl-poster.webp"
+      }
     },
     {
       "id": "dumbbell-romanian-deadlift",
@@ -209,8 +229,13 @@
         "Picture closing a car door behind you with your hips.",
         "Once the knees are softly bent, keep that angle nearly the same."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-romanian-deadlift/dumbbell-romanian-deadlift.mp4",
+        "webp": "media/dumbbell-romanian-deadlift/dumbbell-romanian-deadlift.webp",
+        "poster": "media/dumbbell-romanian-deadlift/dumbbell-romanian-deadlift-poster.webp"
+      }
     },
     {
       "id": "dumbbell-bent-over-row",
@@ -246,8 +271,13 @@
         "Start each pull by drawing the shoulder blades back.",
         "Keep the torso angle fixed for the whole set."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-bent-over-row/dumbbell-bent-over-row.mp4",
+        "webp": "media/dumbbell-bent-over-row/dumbbell-bent-over-row.webp",
+        "poster": "media/dumbbell-bent-over-row/dumbbell-bent-over-row-poster.webp"
+      }
     },
     {
       "id": "dumbbell-reverse-lunge",
@@ -283,8 +313,13 @@
         "Keep most of your weight on the front leg.",
         "Step back along your own hip line, not onto a tightrope."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-reverse-lunge/dumbbell-reverse-lunge.mp4",
+        "webp": "media/dumbbell-reverse-lunge/dumbbell-reverse-lunge.webp",
+        "poster": "media/dumbbell-reverse-lunge/dumbbell-reverse-lunge-poster.webp"
+      }
     },
     {
       "id": "dumbbell-shrug",
@@ -316,8 +351,13 @@
         "Move straight up and down; there is no need to roll the shoulders.",
         "Treat your arms as straps and leave the elbows straight."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-shrug/dumbbell-shrug.mp4",
+        "webp": "media/dumbbell-shrug/dumbbell-shrug.webp",
+        "poster": "media/dumbbell-shrug/dumbbell-shrug-poster.webp"
+      }
     },
     {
       "id": "bodyweight-squat",
@@ -349,8 +389,13 @@
         "Spread your weight evenly between heel, big toe and little toe.",
         "Take about two seconds on the way down to keep the movement smooth."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/bodyweight-squat/bodyweight-squat.mp4",
+        "webp": "media/bodyweight-squat/bodyweight-squat.webp",
+        "poster": "media/bodyweight-squat/bodyweight-squat-poster.webp"
+      }
     },
     {
       "id": "standing-calf-raise",
@@ -378,8 +423,13 @@
         "Press through the big toe so the ankles do not roll outward.",
         "Rest a fingertip on a wall if balance is what limits you."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/standing-calf-raise/standing-calf-raise.mp4",
+        "webp": "media/standing-calf-raise/standing-calf-raise.webp",
+        "poster": "media/standing-calf-raise/standing-calf-raise-poster.webp"
+      }
     },
     {
       "id": "dumbbell-front-raise",
@@ -449,8 +499,13 @@
         "Keep the elbow bend constant so the movement stays a fly and not a row.",
         "Choose a weight you can hold for a moment at the top."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-reverse-fly/dumbbell-reverse-fly.mp4",
+        "webp": "media/dumbbell-reverse-fly/dumbbell-reverse-fly.webp",
+        "poster": "media/dumbbell-reverse-fly/dumbbell-reverse-fly-poster.webp"
+      }
     },
     {
       "id": "push-up",
@@ -483,8 +538,13 @@
         "Let your elbows point diagonally back rather than straight out.",
         "For an easier version, place your hands on a raised, stable surface."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/push-up/push-up.mp4",
+        "webp": "media/push-up/push-up.webp",
+        "poster": "media/push-up/push-up-poster.webp"
+      }
     },
     {
       "id": "forward-lunge",
@@ -549,8 +609,13 @@
       "tips": [
         "Finish by squeezing the glutes, not by arching the lower back."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/glute-bridge/glute-bridge.mp4",
+        "webp": "media/glute-bridge/glute-bridge.webp",
+        "poster": "media/glute-bridge/glute-bridge-poster.webp"
+      }
     },
     {
       "id": "plank",
@@ -584,8 +649,13 @@
         "Look at the floor just ahead of your hands to keep your neck in line.",
         "End the hold when your hips begin to sag."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/plank/plank.mp4",
+        "webp": "media/plank/plank.webp",
+        "poster": "media/plank/plank-poster.webp"
+      }
     },
     {
       "id": "side-plank",
@@ -647,8 +717,13 @@
         "Keep a small gap between your chin and chest.",
         "Think of rolling up one section at a time rather than sitting up."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/crunch/crunch.mp4",
+        "webp": "media/crunch/crunch.webp",
+        "poster": "media/crunch/crunch-poster.webp"
+      }
     },
     {
       "id": "bicycle-crunch",
@@ -842,8 +917,13 @@
         "Keep your forearms vertical when viewed from the front.",
         "Lower both dumbbells at the same speed."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-bench-press/dumbbell-bench-press.mp4",
+        "webp": "media/dumbbell-bench-press/dumbbell-bench-press.webp",
+        "poster": "media/dumbbell-bench-press/dumbbell-bench-press-poster.webp"
+      }
     },
     {
       "id": "dumbbell-fly",
@@ -913,8 +993,13 @@
         "Keep your ribs down so the press does not turn into a back bend.",
         "Finish with the weights above your shoulders, not in front of your face."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-shoulder-press/dumbbell-shoulder-press.mp4",
+        "webp": "media/dumbbell-shoulder-press/dumbbell-shoulder-press.webp",
+        "poster": "media/dumbbell-shoulder-press/dumbbell-shoulder-press-poster.webp"
+      }
     },
     {
       "id": "dumbbell-overhead-triceps-extension",
@@ -1053,8 +1138,13 @@
         "Keep your back close to the bench all the way down.",
         "Bend your knees more to make the movement easier."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/bench-dip/bench-dip.mp4",
+        "webp": "media/bench-dip/bench-dip.webp",
+        "poster": "media/bench-dip/bench-dip-poster.webp"
+      }
     },
     {
       "id": "barbell-back-squat",
@@ -1090,8 +1180,13 @@
         "Keep the bar travelling in a vertical line over mid-foot.",
         "Set the rack's safety bars just below your lowest position."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-back-squat/barbell-back-squat.mp4",
+        "webp": "media/barbell-back-squat/barbell-back-squat.webp",
+        "poster": "media/barbell-back-squat/barbell-back-squat-poster.webp"
+      }
     },
     {
       "id": "barbell-front-squat",
@@ -1165,8 +1260,13 @@
         "Let the hips and shoulders rise at the same rate.",
         "Finish standing tall, without leaning back."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-deadlift/barbell-deadlift.mp4",
+        "webp": "media/barbell-deadlift/barbell-deadlift.webp",
+        "poster": "media/barbell-deadlift/barbell-deadlift-poster.webp"
+      }
     },
     {
       "id": "barbell-romanian-deadlift",
@@ -1201,8 +1301,13 @@
         "Keep the bar in light contact with your legs.",
         "Do not chase the floor; hip range sets the depth."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-romanian-deadlift/barbell-romanian-deadlift.mp4",
+        "webp": "media/barbell-romanian-deadlift/barbell-romanian-deadlift.webp",
+        "poster": "media/barbell-romanian-deadlift/barbell-romanian-deadlift-poster.webp"
+      }
     },
     {
       "id": "barbell-bent-over-row",
@@ -1238,8 +1343,13 @@
         "Hold the hinge still so the legs do not help the pull.",
         "Pause briefly when the bar touches your body."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-bent-over-row/barbell-bent-over-row.mp4",
+        "webp": "media/barbell-bent-over-row/barbell-bent-over-row.webp",
+        "poster": "media/barbell-bent-over-row/barbell-bent-over-row-poster.webp"
+      }
     },
     {
       "id": "barbell-bench-press",
@@ -1274,8 +1384,13 @@
         "Stack your wrists directly over your elbows.",
         "Have a spotter or safety bars in place for heavy sets."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-bench-press/barbell-bench-press.mp4",
+        "webp": "media/barbell-bench-press/barbell-bench-press.webp",
+        "poster": "media/barbell-bench-press/barbell-bench-press-poster.webp"
+      }
     },
     {
       "id": "barbell-overhead-press",
@@ -1345,8 +1460,13 @@
         "Stand as if your back were against a wall.",
         "Take longer to lower the bar than to lift it."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-curl/barbell-curl.mp4",
+        "webp": "media/barbell-curl/barbell-curl.webp",
+        "poster": "media/barbell-curl/barbell-curl-poster.webp"
+      }
     },
     {
       "id": "barbell-hip-thrust",
@@ -1418,8 +1538,13 @@
         "Learn the pattern with an empty bar before adding plates.",
         "Keep the bar pulled firmly into your upper back."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-good-morning/barbell-good-morning.mp4",
+        "webp": "media/barbell-good-morning/barbell-good-morning.webp",
+        "poster": "media/barbell-good-morning/barbell-good-morning-poster.webp"
+      }
     }
   ]
 }

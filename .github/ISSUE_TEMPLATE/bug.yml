@@ -1,0 +1,23 @@
+name: Report a problem
+description: Wrong text or muscle, a broken clip, or a bug in the code
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Exercise or file
+      placeholder: push-up
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Only for playback problems. Include the version.
+      placeholder: iOS 18, React Native 0.81, expo-image

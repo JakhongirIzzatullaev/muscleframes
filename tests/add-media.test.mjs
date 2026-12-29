@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { addMedia } from '../scripts/add-media.mjs'
-import { mediaFiles } from '../scripts/media-check.mjs'
+import { mediaFiles, mediaPaths } from '../scripts/media-check.mjs'
 import { mp4, webp } from './fixtures.mjs'
 
 const REPO = fileURLToPath(new URL('..', import.meta.url))
@@ -25,7 +25,12 @@ beforeEach(() => {
   cpSync(join(REPO, 'README.md'), join(root, 'README.md'))
   // Start from "all planned" however many animations the real set has.
   const path = join(root, 'data/exercises.json')
-  writeFileSync(path, readFileSync(path, 'utf8').replaceAll('"status": "ready"', '"status": "planned"'))
+  const data = JSON.parse(readFileSync(path, 'utf8'))
+  for (const e of data.exercises) {
+    e.status = 'planned'
+    delete e.media
+  }
+  writeFileSync(path, JSON.stringify(data))
 })
 afterEach(() => rmSync(temp, { recursive: true, force: true }))
 
@@ -52,7 +57,7 @@ test('publishes several exercises and changes only their status', () => {
   put(B)
   assert.deepEqual(addMedia(folder, { root }).sort(), [B, A].sort())
   for (const id of [A, B]) assert.deepEqual(readdirSync(join(root, 'media', id)).sort(), mediaFiles(id).sort())
-  for (const e of before.exercises) if (e.id === A || e.id === B) e.status = 'ready'
+  for (const e of before.exercises) if (e.id === A || e.id === B) Object.assign(e, { status: 'ready', media: mediaPaths(e.id) })
   assert.deepEqual(JSON.parse(readFileSync(join(root, 'data/exercises.json'), 'utf8')), before)
   assert.match(readFileSync(join(root, 'README.md'), 'utf8'), /\*\*2 of 40 animations are ready/)
   assert.deepEqual(readdirSync(root).filter((f) => f.startsWith('.add-media')), [])

@@ -11,7 +11,7 @@ filterExercises({ equipment: 'none' }) // bodyweight
 mediaUrl('push-up', 'mp4') // string, or null while the animation is planned
 ```
 
-For production, [download the clips](https://github.com/JakhongirIzzatullaev/muscleframes/releases) and put them in your app or on your own hosting, then pass the address:
+For production, copy the clips from the [`media` folder](https://github.com/JakhongirIzzatullaev/muscleframes/tree/main/media) and put them in your app or on your own hosting, then pass the address:
 
 ```ts
 mediaUrl('push-up', 'mp4', { mediaBase: 'https://cdn.example.com/muscleframes' })

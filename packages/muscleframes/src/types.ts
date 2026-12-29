@@ -15,8 +15,10 @@ export interface Exercise {
   readonly aliases: readonly string[]
   readonly instructions: readonly string[]
   readonly tips: readonly string[]
-  /** Media files exist only when the status is "ready". */
+  /** "planned" means the animation is coming soon. */
   readonly status: 'planned' | 'ready'
+  /** Paths from the repository root. Present only when the status is "ready". */
+  readonly media?: Readonly<Record<MediaFormat, string>>
   /** True once a person has checked the texts against the animation. */
   readonly reviewed: boolean
 }

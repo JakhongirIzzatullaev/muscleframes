@@ -2,7 +2,7 @@
 import type { Exercise } from 'muscleframes'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { equipmentText, muscleLabel } from './labels'
-import LoopImage from './LoopImage.vue'
+import LoopVideo from './LoopVideo.vue'
 import { canHover, reducedMotion } from './media-query'
 
 defineProps<{ exercise: Exercise }>()
@@ -30,7 +30,7 @@ onBeforeUnmount(() => observer?.disconnect())
     @focusin="focused = true" @focusout="focused = false"
   >
     <RouterLink :to="`/exercise/${exercise.id}`">
-      <LoopImage :exercise="exercise" :playing="playing" />
+      <LoopVideo :exercise="exercise" :playing="playing" />
       <div class="card-text">
         <h3>{{ exercise.name }}</h3>
         <p class="muscles">{{ exercise.primary.map(muscleLabel).join(', ') }}</p>
