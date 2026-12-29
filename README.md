@@ -16,7 +16,7 @@ Free looping exercise animations with highlighted muscles, ready to drop into a 
 <!-- grid:end -->
 
 <!-- status:start -->
-**25 of 40 animations are ready.** The data covers all 40 exercises.
+**30 of 40 animations are ready.** The data covers all 40 exercises.
 <!-- status:end -->
 
 [Quick start](#quick-start) · [Code examples](#code-examples) · [All exercises](#exercises) · [Data format](#data-format) · [License](#license)
@@ -170,13 +170,18 @@ Main muscles are in bold. Select a preview to open the video.
 | <a href="media/plank/plank.mp4"><img src="media/plank/plank-poster.webp" width="96" height="96" alt="Forearm Plank"></a> | **Forearm Plank**<br>`plank` | **Abs**<br>Obliques, Serratus, Glutes, Quads | Bodyweight |
 | <a href="media/crunch/crunch.mp4"><img src="media/crunch/crunch-poster.webp" width="96" height="96" alt="Crunch"></a> | **Crunch**<br>`crunch` | **Abs**<br>Obliques | Bodyweight |
 | <a href="media/dumbbell-bench-press/dumbbell-bench-press.mp4"><img src="media/dumbbell-bench-press/dumbbell-bench-press-poster.webp" width="96" height="96" alt="Dumbbell Bench Press"></a> | **Dumbbell Bench Press**<br>`dumbbell-bench-press` | **Chest**<br>Triceps, Front delts | Dumbbells, Bench |
+| <a href="media/dumbbell-fly/dumbbell-fly.mp4"><img src="media/dumbbell-fly/dumbbell-fly-poster.webp" width="96" height="96" alt="Dumbbell Fly"></a> | **Dumbbell Fly**<br>`dumbbell-fly` | **Chest**<br>Front delts | Dumbbells, Bench |
 | <a href="media/dumbbell-shoulder-press/dumbbell-shoulder-press.mp4"><img src="media/dumbbell-shoulder-press/dumbbell-shoulder-press-poster.webp" width="96" height="96" alt="Dumbbell Shoulder Press"></a> | **Dumbbell Shoulder Press**<br>`dumbbell-shoulder-press` | **Front delts, Side delts**<br>Triceps, Traps, Serratus | Dumbbells |
+| <a href="media/dumbbell-overhead-triceps-extension/dumbbell-overhead-triceps-extension.mp4"><img src="media/dumbbell-overhead-triceps-extension/dumbbell-overhead-triceps-extension-poster.webp" width="96" height="96" alt="Dumbbell Overhead Triceps Extension"></a> | **Dumbbell Overhead Triceps Extension**<br>`dumbbell-overhead-triceps-extension` | **Triceps** | Dumbbells |
+| <a href="media/pull-up/pull-up.mp4"><img src="media/pull-up/pull-up-poster.webp" width="96" height="96" alt="Pull-Up"></a> | **Pull-Up**<br>`pull-up` | **Lats**<br>Biceps, Rhomboids, Traps, Forearms | Pull-up bar |
 | <a href="media/bench-dip/bench-dip.mp4"><img src="media/bench-dip/bench-dip-poster.webp" width="96" height="96" alt="Bench Dip"></a> | **Bench Dip**<br>`bench-dip` | **Triceps**<br>Chest, Front delts | Bench |
 | <a href="media/barbell-back-squat/barbell-back-squat.mp4"><img src="media/barbell-back-squat/barbell-back-squat-poster.webp" width="96" height="96" alt="Barbell Back Squat"></a> | **Barbell Back Squat**<br>`barbell-back-squat` | **Quads, Glutes**<br>Adductors, Hamstrings, Spinal erectors | Barbell |
+| <a href="media/barbell-front-squat/barbell-front-squat.mp4"><img src="media/barbell-front-squat/barbell-front-squat-poster.webp" width="96" height="96" alt="Barbell Front Squat"></a> | **Barbell Front Squat**<br>`barbell-front-squat` | **Quads**<br>Glutes, Adductors, Spinal erectors, Abs | Barbell |
 | <a href="media/barbell-deadlift/barbell-deadlift.mp4"><img src="media/barbell-deadlift/barbell-deadlift-poster.webp" width="96" height="96" alt="Barbell Deadlift"></a> | **Barbell Deadlift**<br>`barbell-deadlift` | **Glutes, Hamstrings, Spinal erectors**<br>Quads, Traps, Lats, Forearms | Barbell |
 | <a href="media/barbell-romanian-deadlift/barbell-romanian-deadlift.mp4"><img src="media/barbell-romanian-deadlift/barbell-romanian-deadlift-poster.webp" width="96" height="96" alt="Barbell Romanian Deadlift"></a> | **Barbell Romanian Deadlift**<br>`barbell-romanian-deadlift` | **Hamstrings, Glutes**<br>Spinal erectors, Forearms | Barbell |
 | <a href="media/barbell-bent-over-row/barbell-bent-over-row.mp4"><img src="media/barbell-bent-over-row/barbell-bent-over-row-poster.webp" width="96" height="96" alt="Barbell Bent-Over Row"></a> | **Barbell Bent-Over Row**<br>`barbell-bent-over-row` | **Lats, Rhomboids**<br>Traps, Rear delts, Biceps, Spinal erectors | Barbell |
 | <a href="media/barbell-bench-press/barbell-bench-press.mp4"><img src="media/barbell-bench-press/barbell-bench-press-poster.webp" width="96" height="96" alt="Barbell Bench Press"></a> | **Barbell Bench Press**<br>`barbell-bench-press` | **Chest**<br>Triceps, Front delts | Barbell, Bench |
+| <a href="media/barbell-overhead-press/barbell-overhead-press.mp4"><img src="media/barbell-overhead-press/barbell-overhead-press-poster.webp" width="96" height="96" alt="Barbell Overhead Press"></a> | **Barbell Overhead Press**<br>`barbell-overhead-press` | **Front delts, Side delts**<br>Triceps, Traps, Serratus | Barbell |
 | <a href="media/barbell-curl/barbell-curl.mp4"><img src="media/barbell-curl/barbell-curl-poster.webp" width="96" height="96" alt="Barbell Curl"></a> | **Barbell Curl**<br>`barbell-curl` | **Biceps**<br>Forearms | Barbell |
 | <a href="media/barbell-good-morning/barbell-good-morning.mp4"><img src="media/barbell-good-morning/barbell-good-morning-poster.webp" width="96" height="96" alt="Barbell Good Morning"></a> | **Barbell Good Morning**<br>`barbell-good-morning` | **Hamstrings, Spinal erectors**<br>Glutes, Adductors | Barbell |
 | Coming soon | **Dumbbell Front Raise**<br>`dumbbell-front-raise` | **Front delts**<br>Side delts, Chest, Serratus | Dumbbells |
@@ -187,12 +192,7 @@ Main muscles are in bold. Select a preview to open the video.
 | Coming soon | **Mountain Climber**<br>`mountain-climber` | **Abs**<br>Obliques, Front delts, Quads | Bodyweight |
 | Coming soon | **Superman**<br>`superman` | **Spinal erectors**<br>Glutes, Hamstrings | Bodyweight |
 | Coming soon | **Bird Dog**<br>`bird-dog` | **Spinal erectors, Glutes**<br>Abs, Front delts | Bodyweight |
-| Coming soon | **Dumbbell Fly**<br>`dumbbell-fly` | **Chest**<br>Front delts | Dumbbells, Bench |
-| Coming soon | **Dumbbell Overhead Triceps Extension**<br>`dumbbell-overhead-triceps-extension` | **Triceps** | Dumbbells |
 | Coming soon | **Dumbbell One-Arm Row**<br>`dumbbell-one-arm-row` | **Lats**<br>Rhomboids, Traps, Rear delts, Biceps | Dumbbells, Bench |
-| Coming soon | **Pull-Up**<br>`pull-up` | **Lats**<br>Biceps, Rhomboids, Traps, Forearms | Pull-up bar |
-| Coming soon | **Barbell Front Squat**<br>`barbell-front-squat` | **Quads**<br>Glutes, Adductors, Spinal erectors, Abs | Barbell |
-| Coming soon | **Barbell Overhead Press**<br>`barbell-overhead-press` | **Front delts, Side delts**<br>Triceps, Traps, Serratus | Barbell |
 | Coming soon | **Barbell Hip Thrust**<br>`barbell-hip-thrust` | **Glutes**<br>Hamstrings, Quads, Adductors | Barbell, Bench |
 <!-- exercises:end -->
 

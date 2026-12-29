@@ -957,8 +957,13 @@
         "Picture wrapping your arms around a large barrel.",
         "Use less weight here than you would for a press."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-fly/dumbbell-fly.mp4",
+        "webp": "media/dumbbell-fly/dumbbell-fly.webp",
+        "poster": "media/dumbbell-fly/dumbbell-fly-poster.webp"
+      }
     },
     {
       "id": "dumbbell-shoulder-press",
@@ -1029,8 +1034,13 @@
         "Point your elbows forward and keep them from flaring wide.",
         "Only the forearms should move."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/dumbbell-overhead-triceps-extension/dumbbell-overhead-triceps-extension.mp4",
+        "webp": "media/dumbbell-overhead-triceps-extension/dumbbell-overhead-triceps-extension.webp",
+        "poster": "media/dumbbell-overhead-triceps-extension/dumbbell-overhead-triceps-extension-poster.webp"
+      }
     },
     {
       "id": "dumbbell-one-arm-row",
@@ -1103,8 +1113,13 @@
         "Keep your legs quiet so the pull comes from your back and arms.",
         "Slow lowering reps are a useful option while you work toward full ones."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/pull-up/pull-up.mp4",
+        "webp": "media/pull-up/pull-up.webp",
+        "poster": "media/pull-up/pull-up-poster.webp"
+      }
     },
     {
       "id": "bench-dip",
@@ -1221,8 +1236,13 @@
         "Let the shoulders carry the bar; the hands only keep it in place.",
         "If the elbows drop, end the set or reduce the load."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-front-squat/barbell-front-squat.mp4",
+        "webp": "media/barbell-front-squat/barbell-front-squat.webp",
+        "poster": "media/barbell-front-squat/barbell-front-squat-poster.webp"
+      }
     },
     {
       "id": "barbell-deadlift",
@@ -1427,8 +1447,13 @@
         "Move your head back under the bar once it clears your forehead.",
         "Keep the knees straight so the legs stay out of the lift."
       ],
-      "status": "planned",
-      "reviewed": false
+      "status": "ready",
+      "reviewed": false,
+      "media": {
+        "mp4": "media/barbell-overhead-press/barbell-overhead-press.mp4",
+        "webp": "media/barbell-overhead-press/barbell-overhead-press.webp",
+        "poster": "media/barbell-overhead-press/barbell-overhead-press-poster.webp"
+      }
     },
     {
       "id": "barbell-curl",
