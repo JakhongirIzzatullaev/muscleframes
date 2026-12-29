@@ -55,7 +55,7 @@ button { cursor: pointer; }
 .hero { padding: 16px 0 36px; }
 .hero h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; }
 .hero p { margin: 16px 0 24px; max-width: 52ch; color: var(--muted); font-size: 1.0625rem; }
-.hero.with-clip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 48px; align-items: center; }
+.hero.with-clip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 32px; align-items: center; }
 .install span { color: var(--accent-text); }
 .hero-clip { display: block; color: var(--muted); font-size: 0.875rem; text-decoration: none; }
 .hero-clip > .loop { overflow: hidden; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 12px; }
@@ -156,7 +156,10 @@ footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--lin
   #app { padding: 0 16px; }
   .hero { padding: 8px 0 28px; }
   .tabs button { padding: 0 9px; }
-  .hero.with-clip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero.with-clip { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero-clip { margin: 0 -16px; }
+  .hero-clip > .loop { border-width: 1px 0; border-radius: 0; }
+  .hero-clip > span { padding: 0 16px; }
   .next ul { grid-template-columns: minmax(0, 1fr); }
   .custom { flex-direction: column; align-items: flex-start; padding: 24px; }
   .filters { grid-template-columns: 1fr 1fr; }
