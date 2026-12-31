@@ -1,6 +1,6 @@
 const custom = (import.meta.env.VITE_MEDIA_BASE as string | undefined)?.trim().replace(/\/+$/, '')
 
-/** The viewer carries its own copy of media/ (see vite.config.ts), so it works offline and on any host. */
+/** The viewer carries its own copy of media/ (see vite.config.ts), so it needs no other server. */
 export const mediaBase = custom || `${import.meta.env.BASE_URL}media`
 
 const repo = 'https://github.com/JakhongirIzzatullaev/muscleframes'

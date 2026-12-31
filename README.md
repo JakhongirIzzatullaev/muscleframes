@@ -1,6 +1,6 @@
 # MuscleFrames
 
-Free looping exercise animations with highlighted muscles, ready to drop into a fitness app.
+Free exercise animations with highlighted muscles. You can use them in commercial apps with [attribution](#license).
 
 <!-- grid:start -->
 <p align="center">
@@ -24,7 +24,6 @@ Free looping exercise animations with highlighted muscles, ready to drop into a 
 - Seamless loops, 720x720, 30 fps, dark background (`#0D0F11`)
 - Each animation as MP4, animated WebP and a still poster
 - JSON with muscles, equipment, instructions, tips and aliases
-- Free for commercial apps with a [credit line](#license)
 
 ## Quick start
 

@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { repoUrl } from './config'
 
-const theme = ref(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+const theme = ref('dark')
+// index.html has already applied the stored theme.
+onMounted(() => {
+  if (document.documentElement.dataset.theme === 'light') theme.value = 'light'
+})
 
 function toggleTheme() {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'

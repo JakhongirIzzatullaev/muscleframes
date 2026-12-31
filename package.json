@@ -17,7 +17,7 @@
     "test": "node --test tests/*.test.mjs && npm test -w muscleframes",
     "build:package": "npm run build -w muscleframes",
     "dev": "npm run dev -w site --",
-    "build:site": "npm run build -w site"
+    "build:site": "npm run build -w site && node --test tests/built/*.test.mjs"
   },
   "devDependencies": {
     "ajv": "^8.21.0",
