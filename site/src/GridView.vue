@@ -10,8 +10,9 @@ const equipment = ref<Equipment | 'none' | ''>('')
 
 <script setup lang="ts">
 import { exercises, filterExercises, muscleIds } from 'muscleframes'
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { featuredOf } from '../../scripts/featured.mjs'
+import { exercisePath } from '../../scripts/pages.mjs'
 import { customStyleUrl, npmPublished, repoUrl, requestUrl } from './config'
 import ExerciseCard from './ExerciseCard.vue'
 import { equipmentLabel, muscleLabel } from './labels'
@@ -59,8 +60,6 @@ function reset() {
   muscle.value = ''
   equipment.value = ''
 }
-
-onMounted(() => (document.title = 'MuscleFrames'))
 </script>
 
 <template>
@@ -78,7 +77,7 @@ onMounted(() => (document.title = 'MuscleFrames'))
         </button>
       </div>
     </div>
-    <RouterLink v-if="featured" :to="`/exercise/${featured.id}`" class="hero-clip">
+    <RouterLink v-if="featured" :to="exercisePath(featured.id)" class="hero-clip">
       <LoopVideo :exercise="featured" :playing="!reducedMotion" />
       <span>{{ featured.name }}</span>
     </RouterLink>

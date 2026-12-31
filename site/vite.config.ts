@@ -3,20 +3,25 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig, type Plugin } from 'vite'
+import { SITE_URL } from '../scripts/pages.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const mediaDir = join(root, 'media')
+/** Pages in subfolders need absolute paths, so the viewer knows its folder on the host. */
+const base = new URL(SITE_URL).pathname
 
-/** Serves the repository's media folder at /media in development and copies it into the build, with the social image. */
+/** Serves the repository's media folder under the base path in development and copies it into the build, with the social image. */
 function media(): Plugin {
   let outDir = ''
+  let prerender = false
   return {
     name: 'muscleframes-media',
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir)
+      prerender = Boolean(config.build.ssr)
     },
     configureServer(server) {
-      server.middlewares.use('/media', (req, res, next) => {
+      server.middlewares.use(`${base}media`, (req, res, next) => {
         const file = join(mediaDir, decodeURIComponent((req.url ?? '').split('?')[0]!))
         if (!file.startsWith(mediaDir) || !existsSync(file) || !statSync(file).isFile()) return next()
         const { size } = statSync(file)
@@ -36,6 +41,7 @@ function media(): Plugin {
       })
     },
     writeBundle() {
+      if (prerender) return
       cpSync(mediaDir, join(outDir, 'media'), { recursive: true, filter: (path) => !path.endsWith('.DS_Store') })
       cpSync(join(root, 'docs/social-preview.png'), join(outDir, 'social-preview.png'))
     },
@@ -43,7 +49,7 @@ function media(): Plugin {
 }
 
 export default defineConfig({
-  base: './',
+  base,
   plugins: [vue(), media()],
   // The code examples in ../scripts are shared with README.md.
   server: { fs: { allow: [root] } },

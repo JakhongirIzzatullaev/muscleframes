@@ -11,7 +11,7 @@ npm install
 npm run dev         # viewer with live reload
 npm run validate    # data, media and README checks
 npm test            # script and package tests
-npm run build:site  # static viewer in site/dist
+npm run build:site  # static viewer in site/dist, one page per exercise
 ```
 
 CI runs the last three on every pull request.

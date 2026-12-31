@@ -5,7 +5,7 @@
   "scripts": {
     "generate": "npm run generate -w muscleframes --prefix ..",
     "dev": "npm run generate && vite",
-    "build": "npm run generate && vue-tsc --noEmit && vite build",
+    "build": "npm run generate && vue-tsc --noEmit && node build.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

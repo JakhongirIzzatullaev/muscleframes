@@ -25,7 +25,6 @@ const downloads = computed(() =>
 const parts = (text: string) => text.split('`')
 
 watch(selected, () => (codeState.value = 'idle'))
-watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFrames`), { immediate: true })
 </script>
 
 <template>
@@ -89,5 +88,4 @@ watch(exercise, (e) => (document.title = `${e?.name ?? 'Not found'} | MuscleFram
       <pre tabindex="0"><code>{{ snippets[selected]?.code }}</code></pre>
     </section>
   </article>
-  <p v-else class="empty">There is no exercise with the ID "{{ id }}".</p>
 </template>
